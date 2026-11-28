@@ -75,6 +75,19 @@ services:
       - "traefik.http.routers.portfolio-web-http.rule=Host(`nafizanam.com`)"
       - "traefik.http.routers.portfolio-web-http.entrypoints=web"
       - "traefik.http.routers.portfolio-web-http.middlewares=redirect-to-https@file"
+      # www -> apex (301). TLS cert for www is issued by the same resolver.
+      - "traefik.http.middlewares.portfolio-www-redirect.redirectregex.regex=^https?://www\\.nafizanam\\.com/(.*)"
+      - "traefik.http.middlewares.portfolio-www-redirect.redirectregex.replacement=https://nafizanam.com/$${1}"
+      - "traefik.http.middlewares.portfolio-www-redirect.redirectregex.permanent=true"
+      - "traefik.http.routers.portfolio-web-www.rule=Host(`www.nafizanam.com`)"
+      - "traefik.http.routers.portfolio-web-www.entrypoints=websecure"
+      - "traefik.http.routers.portfolio-web-www.tls.certresolver=le"
+      - "traefik.http.routers.portfolio-web-www.middlewares=portfolio-www-redirect"
+      - "traefik.http.routers.portfolio-web-www.service=portfolio-web"
+      - "traefik.http.routers.portfolio-web-www-http.rule=Host(`www.nafizanam.com`)"
+      - "traefik.http.routers.portfolio-web-www-http.entrypoints=web"
+      - "traefik.http.routers.portfolio-web-www-http.middlewares=portfolio-www-redirect"
+      - "traefik.http.routers.portfolio-web-www-http.service=portfolio-web"
 
   cms:
     image: ghcr.io/nafiz-anam/portfolio-cms:${IMAGE_TAG:-latest}
