@@ -46,6 +46,25 @@ function formatDate(iso: string | Date | null) {
   return new Date(iso).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
 }
 
+function extractFaq(html: string): { q: string; a: string }[] {
+  const strip = (t: string) =>
+    t.replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&rarr;/g, "→").replace(/&#x27;|&#39;/g, "'").replace(/\s+/g, " ").trim();
+  const start = html.search(/<h2[^>]*>\s*(frequently asked questions|faq)\s*<\/h2>/i);
+  if (start === -1) return [];
+  const rest = html.slice(start).replace(/^<h2[^>]*>[\s\S]*?<\/h2>/i, "");
+  const next = rest.search(/<h2[\s>]/i);
+  const section = next === -1 ? rest : rest.slice(0, next);
+  const out: { q: string; a: string }[] = [];
+  const re = /<h3[^>]*>([\s\S]*?)<\/h3>([\s\S]*?)(?=<h3[\s>]|$)/gi;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(section))) {
+    const q = strip(m[1] ?? "");
+    const a = strip(m[2] ?? "");
+    if (q && a) out.push({ q, a });
+  }
+  return out;
+}
+
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   const { isEnabled: isPreview } = await draftMode();
@@ -92,6 +111,7 @@ export default async function InsightDetailPage({ params }: Props) {
   const initials = post.authorName.split(" ").map((p) => p[0]).filter(Boolean).slice(0, 2).join("").toUpperCase();
 
   const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://nafizanam.com";
+  const faqItems = extractFaq(post.contentHtml);
   const articleSchema = {
     "@context": "https://schema.org",
     "@graph": [
@@ -114,6 +134,19 @@ export default async function InsightDetailPage({ params }: Props) {
         ...(post.tags.length > 0 ? { keywords: post.tags.join(", ") } : {}),
         ...(post.readTimeMinutes ? { wordCount: post.readTimeMinutes * 200 } : {}),
       },
+      ...(faqItems.length > 0
+        ? [
+            {
+              "@type": "FAQPage",
+              "@id": `${SITE_URL}/insights/${post.slug}#faq`,
+              mainEntity: faqItems.map((f) => ({
+                "@type": "Question",
+                name: f.q,
+                acceptedAnswer: { "@type": "Answer", text: f.a },
+              })),
+            },
+          ]
+        : []),
       {
         "@type": "BreadcrumbList",
         itemListElement: [
