@@ -52,7 +52,7 @@ export function Hero({
     <section id="intro" className="mx-auto max-w-[1800px] px-6 lg:px-16 pb-24 pt-12">
 
       {/* ── Headline + tags ── */}
-      <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
+      <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
         <h1 className="max-w-none text-[clamp(2.25rem,11vw,3.75rem)] font-bold leading-[0.95] tracking-tight sm:text-7xl">
           <LineReveal delayMs={50} className="font-sans text-foreground">
             {merged.headlineLine1}
@@ -63,9 +63,9 @@ export function Hero({
           </LineReveal>
         </h1>
 
-        <div className="animate-hero-badge flex flex-col items-end gap-5 pt-4 sm:pt-6">
+        <div className="animate-hero-badge flex flex-col items-start gap-5 pt-4 sm:pt-6 lg:items-end">
           {/* Trust badge */}
-          <div className="flex flex-col items-end gap-4">
+          <div className="flex flex-col items-start gap-4 lg:items-end">
             <div className="flex items-center gap-3">
               <span className="h-px w-16 bg-foreground/60" />
               <div className="flex gap-0.5 text-accent">
@@ -87,7 +87,7 @@ export function Hero({
             <p className="text-sm font-bold text-foreground">359+ Worldwide Trusted Clients</p>
           </div>
 
-          <div className="flex gap-6 text-sm font-medium text-accent/80">
+          <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-accent/80">
             {merged.tags.map((tag) => <span key={tag}>{tag}</span>)}
           </div>
           {badge && (
@@ -153,7 +153,7 @@ export function Hero({
         </div>
 
         {merged.photoUrl ? (
-          <div className="animate-hero-photo relative aspect-square w-64 overflow-hidden rounded-[5px] sm:w-72">
+          <div className="animate-hero-photo relative order-first mx-auto aspect-square w-64 overflow-hidden rounded-[5px] sm:w-72 lg:order-none lg:mx-0">
             <Image
               src={merged.photoUrl}
               alt={merged.name}
@@ -166,7 +166,7 @@ export function Hero({
         ) : (
           <ImagePlaceholder
             aspectClassName="aspect-square"
-            className="animate-hero-photo w-64 rounded-[5px] object-cover sm:w-72"
+            className="animate-hero-photo order-first mx-auto w-64 rounded-[5px] object-cover sm:w-72 lg:order-none lg:mx-0"
           />
         )}
       </div>

@@ -14,6 +14,7 @@ export type ProjectFormValues = {
   slug: string;
   excerpt: string;
   coverImageUrl: string | null;
+  thumbnailUrl: string | null;
   industry: string;
   tags: string[];
   contentHtml: string;
@@ -46,6 +47,7 @@ export function ProjectForm({
     slug: initial?.slug ?? "",
     excerpt: initial?.excerpt ?? "",
     coverImageUrl: initial?.coverImageUrl ?? null,
+    thumbnailUrl: initial?.thumbnailUrl ?? null,
     industry: initial?.industry ?? "",
     tags: initial?.tags ?? [],
     contentHtml: initial?.contentHtml ?? "",
@@ -250,6 +252,12 @@ export function ProjectForm({
           <div className="rounded-xl border border-border bg-muted/20 p-4">
             <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Cover image</p>
             <ImageUpload label="" value={values.coverImageUrl} onChange={(url) => set("coverImageUrl", url)} aspect="video" />
+          </div>
+
+          {/* Thumbnail */}
+          <div className="rounded-xl border border-border bg-muted/20 p-4">
+            <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Homepage thumbnail <span className="normal-case font-normal">(optional, square 1:1 works best; falls back to cover)</span></p>
+            <ImageUpload label="" value={values.thumbnailUrl} onChange={(url) => set("thumbnailUrl", url)} aspect="square" />
           </div>
 
           {/* OG image */}

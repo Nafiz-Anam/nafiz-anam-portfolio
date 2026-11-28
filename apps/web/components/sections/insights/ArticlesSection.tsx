@@ -10,7 +10,7 @@ import { Pagination } from "./Pagination";
 
 function formatDate(iso: Date | string | null) {
   if (!iso) return "";
-  return new Date(iso).toLocaleDateString(undefined, { year: "numeric", month: "short" });
+  return new Date(iso).toLocaleDateString("en-US", { year: "numeric", month: "short", timeZone: "UTC" });
 }
 
 export function ArticleCard({ post }: { post: BlogListItem }) {

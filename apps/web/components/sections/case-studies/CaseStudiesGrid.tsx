@@ -9,12 +9,7 @@ import { BookingButton } from "@/components/sections/BookingButton";
 import { CaseStudiesPagination } from "./CaseStudiesPagination";
 import { trackEvent } from "@/lib/analytics";
 
-// Cycle image aspect ratio per card so column heights fall unevenly — masonry, not grid.
-const IMAGE_ASPECTS = ["aspect-[4/3]", "aspect-square", "aspect-[3/4]", "aspect-[16/10]"];
-
 function CaseStudyCard({ project, index }: { project: ProjectListItem; index: number }) {
-  const aspect = IMAGE_ASPECTS[index % IMAGE_ASPECTS.length];
-
   return (
     <m.div
       layout
@@ -22,18 +17,18 @@ function CaseStudyCard({ project, index }: { project: ProjectListItem; index: nu
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: 8 }}
       transition={{ duration: 0.35, ease: "easeOut", delay: (index % 3) * 0.05 }}
-      className="group mb-6 flex break-inside-avoid flex-col overflow-hidden rounded-[5px] border border-foreground/[0.08] bg-background transition-[border-color,box-shadow] duration-300 hover:border-accent/60 hover:shadow-[0_0_32px_-4px_hsl(var(--accent)/0.35)]"
+      className="group flex flex-col overflow-hidden rounded-[5px] border border-foreground/[0.08] bg-background transition-[border-color,box-shadow] duration-300 hover:border-accent/60 hover:shadow-[0_0_32px_-4px_hsl(var(--accent)/0.35)]"
     >
       {/* Image */}
       <Link prefetch={false}
         href={`/case-studies/${project.slug}`}
         onClick={() => trackEvent("case_study_card_click", { case_study_title: project.title })}
-        className={`relative block ${aspect} overflow-hidden bg-foreground/[0.04]`}
+        className="relative block aspect-video overflow-hidden bg-foreground/[0.04]"
       >
         {project.coverImageUrl ? (
           <Image
             src={project.coverImageUrl}
-            alt={project.title}
+            alt={`${project.title}: case study cover image`}
             fill
             sizes="(min-width: 640px) 50vw, 100vw"
             className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
@@ -51,8 +46,8 @@ function CaseStudyCard({ project, index }: { project: ProjectListItem; index: nu
             <span className="relative font-mono text-[10px] uppercase tracking-wider text-foreground/30">{project.industry}</span>
           </div>
         )}
-        {project.industry && (
-          <div className="absolute left-6 top-6">
+        {project.industry && !project.coverImageUrl && (
+          <div className="absolute left-4 top-4">
             <span className="rounded-[3px] bg-accent px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.18em] text-accent-foreground">
               {project.industry}
             </span>
@@ -61,8 +56,11 @@ function CaseStudyCard({ project, index }: { project: ProjectListItem; index: nu
       </Link>
 
       {/* Content */}
-      <div className="flex flex-1 flex-col gap-5 p-8">
-        <h3 className="text-[18px] font-bold leading-snug tracking-tight text-foreground">
+      <div className="flex flex-1 flex-col gap-4 p-6">
+        {project.industry && project.coverImageUrl && (
+          <p className="text-[9px] font-bold uppercase tracking-[0.18em] text-accent">{project.industry}</p>
+        )}
+        <h3 className="text-[17px] font-bold leading-snug tracking-tight text-foreground">
           <Link prefetch={false}
             href={`/case-studies/${project.slug}`}
             onClick={() => trackEvent("case_study_card_click", { case_study_title: project.title })}
@@ -72,7 +70,7 @@ function CaseStudyCard({ project, index }: { project: ProjectListItem; index: nu
           </Link>
         </h3>
 
-        <p className="text-[13px] leading-[1.75] text-foreground/60">{project.excerpt}</p>
+        <p className="line-clamp-3 text-[13px] leading-[1.75] text-foreground/60">{project.excerpt}</p>
 
         <div className="flex flex-col gap-4 border-t border-foreground/[0.07] pt-5">
           {project.role && (
@@ -207,7 +205,7 @@ export function CaseStudiesGrid({
           <p className="text-sm text-foreground/40">No case studies in this industry yet.</p>
         ) : (
           <AnimatePresence mode="popLayout">
-            <m.div layout className="columns-1 gap-6 sm:columns-2">
+            <m.div layout className="grid grid-cols-1 gap-6 sm:grid-cols-2">
               {filtered.map((p, i) => (
                 <CaseStudyCard key={p.id} project={p} index={i} />
               ))}

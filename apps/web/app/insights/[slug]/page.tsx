@@ -43,7 +43,7 @@ function processHtml(rawHtml: string) {
 
 function formatDate(iso: string | Date | null) {
   if (!iso) return "";
-  return new Date(iso).toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" });
+  return new Date(iso).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
 }
 
 export async function generateMetadata({ params }: Props) {
@@ -106,6 +106,9 @@ export default async function InsightDetailPage({ params }: Props) {
         author: { "@id": `${SITE_URL}/#person` },
         publisher: { "@id": `${SITE_URL}/#organization` },
         url: `${SITE_URL}/insights/${post.slug}`,
+        mainEntityOfPage: { "@type": "WebPage", "@id": `${SITE_URL}/insights/${post.slug}` },
+        inLanguage: "en",
+        speakable: { "@type": "SpeakableSpecification", cssSelector: ["article h1", "article h2"] },
         isPartOf: { "@id": `${SITE_URL}/insights#blog` },
         ...(post.category ? { articleSection: post.category } : {}),
         ...(post.tags.length > 0 ? { keywords: post.tags.join(", ") } : {}),

@@ -14,6 +14,7 @@ const LIST_SELECT = {
   title: true,
   excerpt: true,
   coverImageUrl: true,
+  thumbnailUrl: true,
   industry: true,
   tags: true,
   client: true,

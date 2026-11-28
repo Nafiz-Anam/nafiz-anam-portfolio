@@ -198,9 +198,9 @@ export default async function CaseStudyPage({ params }: Props) {
 
         {project.coverImageUrl && (
           <div className="px-6 pb-12 lg:px-16">
-            <div className="mx-auto max-w-[1800px]">
+            <div className="mx-auto max-w-[1100px]">
               <div className="overflow-hidden rounded-2xl border border-border">
-                <Image src={project.coverImageUrl} alt={project.title} width={1800} height={900} className="h-auto w-full object-cover" priority />
+                <Image src={project.coverImageUrl} alt={`${project.title}: case study cover image for ${project.client}`} width={1800} height={900} sizes="(max-width: 1100px) 100vw, 1100px" className="h-auto w-full object-cover" priority />
               </div>
             </div>
           </div>
@@ -288,7 +288,7 @@ export default async function CaseStudyPage({ params }: Props) {
                     className="group flex flex-col overflow-hidden rounded-[5px] border border-foreground/[0.08] bg-panel transition-colors hover:border-foreground/[0.16]">
                     <div className="relative h-32 bg-foreground/[0.04]">
                       {r.coverImageUrl ? (
-                        <Image src={r.coverImageUrl} alt={r.title} fill className="object-cover" sizes="300px" />
+                        <Image src={r.coverImageUrl} alt={`${r.title}: case study cover image`} fill className="object-cover" sizes="300px" />
                       ) : (
                         <div className="flex h-full items-center justify-center">
                           <span className="font-mono text-[10px] uppercase tracking-wider text-foreground/30">{r.industry}</span>

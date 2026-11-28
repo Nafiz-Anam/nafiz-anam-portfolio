@@ -23,6 +23,7 @@ export default function EditProjectPage() {
           slug: p.slug,
           excerpt: p.excerpt,
           coverImageUrl: p.coverImageUrl,
+          thumbnailUrl: p.thumbnailUrl ?? null,
           industry: p.industry,
           tags: p.tags,
           contentHtml: p.contentHtml,

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://nafizanam.com";
-const PAGE_SIZE = 7;
+const PAGE_SIZE = 6;
 
 import { Nav } from "@/components/sections/Nav";
 import { Footer } from "@/components/sections/Footer";

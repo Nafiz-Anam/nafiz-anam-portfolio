@@ -37,50 +37,35 @@ export async function WorkGrid() {
             through relevant project examples directly.
           </p>
         ) : (
-          <div className="mt-14 flex flex-col gap-5">
-            {(p(0) || p(1)) && (
-              <div className="grid grid-cols-1 gap-5 sm:grid-cols-4">
-                {p(0) && (
-                  <div className="h-[440px] sm:col-span-2">
-                    <ProjectCard project={p(0)!} />
-                  </div>
-                )}
-                {p(1) && (
-                  <div className="h-[440px] sm:col-span-1">
-                    <ProjectCard project={p(1)!} />
-                  </div>
-                )}
+          <div className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {p(0) && (
+              <div className="sm:aspect-video sm:col-span-2">
+                <ProjectCard project={p(0)!} />
               </div>
             )}
-
-            {(p(2) || p(3)) && (
-              <div className="grid grid-cols-1 gap-5 sm:grid-cols-4">
-                <div className="hidden sm:block" />
-                {p(2) && (
-                  <div className="h-[360px] sm:col-span-1">
-                    <ProjectCard project={p(2)!} />
-                  </div>
-                )}
-                {p(3) && (
-                  <div className="h-[360px] sm:col-span-2">
-                    <ProjectCard project={p(3)!} />
-                  </div>
-                )}
+            {p(1) && (
+              <div className="sm:aspect-video lg:aspect-auto">
+                <ProjectCard project={p(1)!} tall />
               </div>
             )}
-
-            {(p(4) || p(5)) && (
-              <div className="grid grid-cols-1 gap-5 sm:grid-cols-4">
-                {p(4) && (
-                  <div className="h-[360px] sm:col-span-2">
-                    <ProjectCard project={p(4)!} />
-                  </div>
-                )}
-                {p(5) && (
-                  <div className="h-[360px] sm:col-span-2">
-                    <ProjectCard project={p(5)!} />
-                  </div>
-                )}
+            {p(2) && (
+              <div className="sm:aspect-video lg:col-start-2 lg:aspect-auto lg:h-[360px]">
+                <ProjectCard project={p(2)!} />
+              </div>
+            )}
+            {p(3) && (
+              <div className="sm:aspect-video sm:col-span-2 lg:aspect-auto lg:h-[360px]">
+                <ProjectCard project={p(3)!} />
+              </div>
+            )}
+            {p(4) && (
+              <div className="sm:aspect-video lg:col-span-2 lg:aspect-auto lg:h-[360px]">
+                <ProjectCard project={p(4)!} />
+              </div>
+            )}
+            {p(5) && (
+              <div className="sm:aspect-video lg:col-span-2 lg:aspect-auto lg:h-[360px]">
+                <ProjectCard project={p(5)!} />
               </div>
             )}
           </div>

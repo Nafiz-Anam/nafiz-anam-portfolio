@@ -8,9 +8,9 @@ import { m, useMotionValue, useTransform, useSpring } from "framer-motion";
 import { useRef } from "react";
 import type { Project } from "@portfolio/types";
 
-type ProjectCardProps = { project: Project; className?: string };
+type ProjectCardProps = { project: Project; className?: string; tall?: boolean };
 
-export function ProjectCard({ project, className }: ProjectCardProps) {
+export function ProjectCard({ project, className, tall }: ProjectCardProps) {
   const ref = useRef<HTMLAnchorElement>(null);
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
@@ -39,14 +39,37 @@ export function ProjectCard({ project, className }: ProjectCardProps) {
       onMouseMove={onMove}
       onMouseLeave={onLeave}
     >
-      {project.coverImageUrl ? (
-        <Image
-          src={project.coverImageUrl}
-          alt={project.title}
-          fill
-          className="object-cover transition-transform duration-700 group-hover:scale-108"
-          sizes="(max-width: 640px) 100vw, 50vw"
-        />
+      {/* Mobile: image on top, text below. sm+: image fills the card, text overlays it. */}
+      <div className="relative aspect-video w-full shrink-0 sm:absolute sm:inset-0 sm:aspect-auto">
+      {project.thumbnailUrl || project.coverImageUrl ? (
+        <>
+          {/* Below lg the 16:9 cover is used; the square thumbnail is desktop-only. */}
+          {project.coverImageUrl && (
+            <Image
+              src={project.coverImageUrl}
+              alt={`${project.title}: case study cover image`}
+              fill
+              className={cn(
+                "object-cover transition-transform duration-700 group-hover:scale-108",
+                project.thumbnailUrl && "lg:hidden",
+              )}
+              sizes="(max-width: 1024px) 100vw, 50vw"
+            />
+          )}
+          {project.thumbnailUrl && (
+            <Image
+              src={project.thumbnailUrl}
+              alt={`${project.title}: case study thumbnail`}
+              fill
+              className={cn(
+                "transition-transform duration-700 group-hover:scale-108",
+                project.coverImageUrl && "hidden lg:block",
+                tall ? "object-contain object-top" : "object-cover",
+              )}
+              sizes="(min-width: 1024px) 50vw, 1px"
+            />
+          )}
+        </>
       ) : (
         <div
           className="absolute inset-0"
@@ -57,6 +80,7 @@ export function ProjectCard({ project, className }: ProjectCardProps) {
           }}
         />
       )}
+      </div>
 
       <m.span
         className="absolute right-4 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-accent text-white"
@@ -66,10 +90,10 @@ export function ProjectCard({ project, className }: ProjectCardProps) {
         <ArrowUpRight size={16} />
       </m.span>
 
-      <div className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-black/70 to-transparent p-5">
-        <p className="text-sm font-bold text-white leading-tight">{project.title}</p>
+      <div className="relative z-10 bg-background px-4 py-4 sm:absolute sm:inset-x-0 sm:bottom-0 sm:bg-transparent sm:bg-gradient-to-t sm:from-black/95 sm:via-black/80 sm:to-transparent sm:px-5 sm:pb-5 sm:pt-20">
+        <p className="text-[15px] font-bold leading-snug text-white sm:text-sm sm:leading-tight">{project.title}</p>
         {project.excerpt && (
-          <p className="mt-1 line-clamp-2 text-xs text-white/70">{project.excerpt}</p>
+          <p className="mt-1.5 line-clamp-3 text-[13px] leading-relaxed text-white/80 sm:line-clamp-2 sm:text-xs sm:leading-normal sm:text-white/85">{project.excerpt}</p>
         )}
       </div>
     </m.a>

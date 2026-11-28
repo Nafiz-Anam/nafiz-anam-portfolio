@@ -27,6 +27,7 @@ model Project {
   slug           String    @unique
   excerpt        String    @default("")
   coverImageUrl  String?
+  thumbnailUrl   String?
   industry       String    @default("")
   tags           String[]
   contentJson    Json?

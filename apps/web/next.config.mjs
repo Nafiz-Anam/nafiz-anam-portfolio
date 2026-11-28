@@ -33,6 +33,8 @@ const nextConfig = {
     remotePatterns: [
       { protocol: "http", hostname: "localhost", port: "4000", pathname: "/uploads/**" },
       { protocol: "https", hostname: apiHostname, pathname: "/uploads/**" },
+      // Prod-hosted uploads referenced by content copied into local dev DBs.
+      { protocol: "https", hostname: "api.nafizanam.com", pathname: "/uploads/**" },
     ],
     // Default imageSizes jumps 384 -> 640 (first deviceSize), so a fixed
     // ~256-288px slot at 2x DPR (effective 512-576px) gets rounded up all
