@@ -140,7 +140,7 @@ async function main() {
     thumbnailUrl: "/case-study-brokernote-thumbnail.png",
     status: "published" as const,
     publishedAt: new Date("2026-11-26T00:00:00.000Z"),
-    seoTitle: "Broker Note Case Study: Serverless SaaS for Grain Brokers",
+    seoTitle: "Broker Note: Grain Broker SaaS Case Study",
     seoDescription:
       "Case study: Broker Note, a serverless multi-tenant SaaS for Australian grain brokers with GTA broker notes, RCTIs, Xero invoicing and Postgres RLS.",
     ogImage: "https://nafizanam.com/case-study-brokernote-cover.png",

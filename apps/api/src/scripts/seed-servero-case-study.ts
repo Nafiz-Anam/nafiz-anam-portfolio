@@ -142,7 +142,7 @@ async function main() {
     coverImageUrl: "/case-study-servero-cover.png",
     status: "published" as const,
     publishedAt: new Date("2026-11-24T00:00:00.000Z"),
-    seoTitle: "Servero Case Study: Managed Server-Side GTM SaaS",
+    seoTitle: "Servero: Server-Side GTM SaaS Case Study",
     seoDescription:
       "Case study: Servero, a managed server-side GTM hosting SaaS with per-tenant Docker containers, first-party domains, Cookie Keeper and Click ID Restorer.",
     ogImage: "https://nafizanam.com/case-study-servero-cover.png",

@@ -138,7 +138,7 @@ async function main() {
     coverImageUrl: "/case-study-ispnova-cover.png",
     status: "published" as const,
     publishedAt: new Date("2026-11-25T00:00:00.000Z"), // 4th on the homepage (ordered by publishedAt desc)
-    seoTitle: "ISP Nova Case Study: ISP Billing SaaS for Bangladesh",
+    seoTitle: "ISP Nova: ISP Billing SaaS Case Study",
     seoDescription:
       "Case study: ISP Nova, a multi-tenant ISP management SaaS for Bangladesh with automated billing, MikroTik and OLT control, and reseller payouts.",
     ogImage: "https://nafizanam.com/case-study-ispnova-cover.png",

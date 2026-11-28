@@ -154,7 +154,7 @@ async function main() {
     coverImageUrl: "/case-study-ponnokhata-cover.png",
     status: "published" as const,
     publishedAt: new Date("2026-11-23T00:00:00.000Z"),
-    seoTitle: "Ponnokhata Case Study: Cloud POS SaaS for Bangladesh",
+    seoTitle: "Ponnokhata: Cloud POS SaaS Case Study",
     seoDescription:
       "Case study: Ponnokhata, a multi-branch cloud POS and business management SaaS for Bangladesh covering till, inventory, HR, accounting and courier booking.",
     ogImage: "https://nafizanam.com/case-study-ponnokhata-cover.png",

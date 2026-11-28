@@ -142,7 +142,7 @@ async function main() {
     coverImageUrl: "/case-study-bikrighor-cover.png",
     status: "published" as const,
     publishedAt: new Date(),
-    seoTitle: "Bikrighor Case Study: Ecommerce SaaS Built for Bangladesh",
+    seoTitle: "Bikrighor: Ecommerce SaaS Case Study",
     seoDescription:
       "Case study: Bikrighor, a multi-tenant ecommerce SaaS for Bangladesh with Go and Postgres RLS, bKash and courier integrations, and COD fraud screening.",
     ogImage: "https://nafizanam.com/case-study-bikrighor-cover.png",

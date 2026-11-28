@@ -126,7 +126,7 @@ async function main() {
     thumbnailUrl: "/case-study-agilopay-thumbnail.png",
     status: "published" as const,
     publishedAt: new Date("2026-11-27T00:00:00.000Z"),
-    seoTitle: "AgiloPay Case Study: Payment Orchestration Platform",
+    seoTitle: "AgiloPay: Payment Orchestration Case Study",
     seoDescription:
       "Case study: AgiloPay, a payment orchestration platform routing bKash, SSLCommerz, Stripe and Paddle with idempotency and signed callbacks.",
     ogImage: "https://nafizanam.com/case-study-agilopay-cover.png",
