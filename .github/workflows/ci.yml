@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  pull_request:
+  workflow_dispatch: {}
+  # Reused by deploy.yml so a push to main is checked before it is built and deployed.
+  workflow_call: {}
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  typecheck:
+    # Same self-hosted runner as the deploy job (labels: self-hosted, portfolio-vps).
+    runs-on: [self-hosted, portfolio-vps]
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Generate Prisma client
+        run: pnpm --filter @portfolio/db generate
+
+      - name: Typecheck (api, web, cms)
+        run: pnpm typecheck

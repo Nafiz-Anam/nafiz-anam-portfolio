@@ -14,7 +14,11 @@ permissions:
   packages: write
 
 jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+
   deploy:
+    needs: ci
     runs-on: [self-hosted, portfolio-vps]
     steps:
       - uses: actions/checkout@v4
