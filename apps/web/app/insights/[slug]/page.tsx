@@ -69,7 +69,7 @@ export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   const { isEnabled: isPreview } = await draftMode();
   const data = await fetchBlogPost(slug, isPreview);
-  if (!data) return { title: "Insights" };
+  if (!data) notFound();
   const { post } = data;
   return {
     title: post.seoTitle || post.title,
