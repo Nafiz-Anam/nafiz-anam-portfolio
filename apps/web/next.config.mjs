@@ -42,6 +42,23 @@ const nextConfig = {
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384, 480, 576],
   },
 
+  // Legacy WordPress-era URLs still crawled by Google (Search Console "Not found (404)").
+  async redirects() {
+    return [
+      { source: "/projects", destination: "/case-studies", permanent: true },
+      { source: "/projects/:slug*", destination: "/case-studies", permanent: true },
+      { source: "/all-projects", destination: "/case-studies", permanent: true },
+      { source: "/blogs", destination: "/insights", permanent: true },
+      { source: "/wordpress/:path*", destination: "/insights", permanent: true },
+      { source: "/author/:path*", destination: "/about", permanent: true },
+      { source: "/contacts", destination: "/contact", permanent: true },
+      { source: "/why-is-mern-called-the-future-of-web-development", destination: "/insights", permanent: true },
+      { source: "/demand-for-web-development", destination: "/insights", permanent: true },
+      { source: "/react-frontend", destination: "/insights", permanent: true },
+      { source: "/mern-stack-development-course", destination: "/insights", permanent: true },
+    ];
+  },
+
   async headers() {
     return [
       {
