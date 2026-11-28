@@ -17,7 +17,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   const service = await getServicePageData(slug);
-  if (!service) notFound();
+  if (!service) return {};
   const ogImage = service.metaImage
     ? { url: service.metaImage, width: 1536, height: 1024, alt: service.metaTitle }
     : { url: "/opengraph-image", width: 1200, height: 630, alt: service.metaTitle };

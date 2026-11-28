@@ -45,7 +45,7 @@ export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   const { isEnabled: isPreview } = await draftMode();
   const data = await fetchProject(slug, isPreview);
-  if (!data) notFound();
+  if (!data) return { title: "Case Studies" };
   const { project } = data;
   return {
     title: project.seoTitle || project.title,
