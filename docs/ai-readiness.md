@@ -28,7 +28,7 @@ One source of truth, two renderings. No separate site.
 | robots.txt: retrieval bots allowed, training bots disallowed | `app/robots.ts` |
 
 Response headers on markdown: `Content-Type: text/markdown`, `Link: <html url>; rel="canonical"`,
-`X-Robots-Tag: noindex`, `Vary: Accept`. Explicit `.md` URLs are publicly cacheable; `Accept`-negotiated responses are
+`X-Robots-Tag: noindex`, `Vary: Accept`. Explicit `.md` URLs are publicly cacheable (5 min, +1h stale-while-revalidate); `Accept`-negotiated responses are
 `private, no-store` so a shared cache keyed on URL cannot serve markdown in place of the HTML page.
 
 Dynamic content: blog and case-study markdown is read from the API on request (60s fetch revalidate, 1h HTTP cache).
@@ -60,3 +60,9 @@ Dynamic content: blog and case-study markdown is read from the API on request (6
   entity data (JSON-LD, sameAs) remain the main GEO levers.
 - `/book` has no markdown twin (interactive booking page).
 - Existing gap (unrelated): page-level `alternates` replaces the layout's RSS `<link>`; not changed here.
+
+## Freshness on publish
+
+Publishing a post or case study makes the API revalidate `/`, the list and slug pages, `/sitemap.xml`, `/llms.txt` and
+`/llms-full.txt`. Markdown routes read the API per request (60s fetch cache). Markdown HTTP cache is 5 min. Services
+markdown changes only on deploy (static data).

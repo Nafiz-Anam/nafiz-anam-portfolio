@@ -100,7 +100,7 @@ export function markdownResponse(body: string, canonicalPath: string, req?: Requ
   return new Response(body, {
     headers: {
       "Content-Type": "text/markdown; charset=utf-8",
-      "Cache-Control": negotiated ? "private, no-store" : "public, max-age=3600, stale-while-revalidate=86400",
+      "Cache-Control": negotiated ? "private, no-store" : "public, max-age=300, stale-while-revalidate=3600",
       Link: `<${SITE_URL}${canonicalPath}>; rel="canonical"`,
       "X-Robots-Tag": "noindex",
       Vary: "Accept",

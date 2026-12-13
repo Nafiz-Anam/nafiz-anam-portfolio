@@ -4,7 +4,7 @@ import { createProjectSchema, updateProjectSchema } from "@portfolio/types";
 import { requireAuth } from "../middleware/requireAuth";
 import { revalidate } from "../lib/revalidate";
 
-const PROJECT_PATHS = ["/", "/case-studies", "/case-studies/[slug]", "/sitemap.xml"];
+const PROJECT_PATHS = ["/", "/case-studies", "/case-studies/[slug]", "/sitemap.xml", "/llms.txt", "/llms-full.txt"];
 
 export const projectsRouter = Router();
 

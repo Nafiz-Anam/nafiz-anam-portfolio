@@ -4,7 +4,7 @@ import { createBlogPostSchema, updateBlogPostSchema } from "@portfolio/types";
 import { requireAuth } from "../middleware/requireAuth";
 import { revalidate } from "../lib/revalidate";
 
-const BLOG_PATHS = ["/", "/insights", "/insights/[slug]", "/feed.xml", "/sitemap.xml"];
+const BLOG_PATHS = ["/", "/insights", "/insights/[slug]", "/feed.xml", "/sitemap.xml", "/llms.txt", "/llms-full.txt"];
 
 export const blogRouter = Router();
 
