@@ -51,7 +51,7 @@ export async function generateMetadata({ params }: Props) {
     title: project.seoTitle || project.title,
     description: project.seoDescription || project.excerpt,
     keywords: project.tags,
-    alternates: { canonical: `/case-studies/${slug}` },
+    alternates: { canonical: `/case-studies/${slug}`, types: { "text/markdown": `/case-studies/${slug}.md` } },
     ...(isPreview ? { robots: { index: false, follow: false } } : {}),
     openGraph: {
       title: project.seoTitle || project.title,

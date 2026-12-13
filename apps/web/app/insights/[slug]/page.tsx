@@ -73,7 +73,7 @@ export async function generateMetadata({ params }: Props) {
   const { post } = data;
   return {
     title: post.seoTitle || post.title,
-    alternates: { canonical: `/insights/${slug}` },
+    alternates: { canonical: `/insights/${slug}`, types: { "text/markdown": `/insights/${slug}.md` } },
     description: post.seoDescription || post.excerpt,
     keywords: post.tags,
     ...(isPreview ? { robots: { index: false, follow: false } } : {}),

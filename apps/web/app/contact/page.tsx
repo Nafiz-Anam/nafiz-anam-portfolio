@@ -119,7 +119,7 @@ export const metadata: Metadata = {
     "technical consultant Bangladesh",
     "contact Nafiz Anam",
   ],
-  alternates: { canonical: "/contact" },
+  alternates: { canonical: "/contact", types: { "text/markdown": "/contact.md" } },
   robots: { index: true, follow: true },
   openGraph: {
     title: TITLE,

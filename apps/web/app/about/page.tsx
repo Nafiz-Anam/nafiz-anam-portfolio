@@ -12,7 +12,7 @@ export const metadata = {
   title: { absolute: "About Nafiz Anam | Technology & Product Partner" },
   description:
     "Software engineer, architect, and founder with seven years building products that scale. Here's how I got here, and how I think about the work.",
-  alternates: { canonical: "/about" },
+  alternates: { canonical: "/about", types: { "text/markdown": "/about.md" } },
   robots: { index: true, follow: true },
   openGraph: {
     type: "website",

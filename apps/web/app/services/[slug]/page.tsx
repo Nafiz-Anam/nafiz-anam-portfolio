@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Props) {
   return {
     title: { absolute: service.metaTitle },
     description: service.metaDescription,
-    alternates: { canonical: `/services/${slug}` },
+    alternates: { canonical: `/services/${slug}`, types: { "text/markdown": `/services/${slug}.md` } },
     openGraph: {
       type: "website",
       title: service.metaTitle,

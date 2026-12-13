@@ -62,6 +62,38 @@ const nextConfig = {
     ];
   },
 
+  // Markdown twins for AI agents: /x.md and `Accept: text/markdown` on /x serve app/md/x.
+  async rewrites() {
+    const mdSections = ["insights", "case-studies", "services"];
+    return {
+      beforeFiles: [
+        { source: "/index.md", destination: "/md/page/home" },
+        ...["about", "how-i-work", "contact"].flatMap((p) => [
+          { source: `/${p}.md`, destination: `/md/page/${p}` },
+          {
+            source: `/${p}`,
+            has: [{ type: "header", key: "accept", value: "(.*)text/markdown(.*)" }],
+            destination: `/md/page/${p}`,
+          },
+        ]),
+        {
+          source: "/",
+          has: [{ type: "header", key: "accept", value: "(.*)text/markdown(.*)" }],
+          destination: "/md/page/home",
+        },
+        ...mdSections.flatMap((s) => [
+          { source: `/${s}/:slug.md`, destination: `/md/${s}/:slug` },
+          { source: `/${s}.md`, destination: `/md/${s}` },
+          {
+            source: `/${s}/:slug`,
+            has: [{ type: "header", key: "accept", value: "(.*)text/markdown(.*)" }],
+            destination: `/md/${s}/:slug`,
+          },
+        ]),
+      ],
+    };
+  },
+
   async headers() {
     return [
       {

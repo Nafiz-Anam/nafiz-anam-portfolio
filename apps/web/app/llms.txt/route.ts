@@ -35,7 +35,7 @@ export async function GET() {
 
   const recent = posts
     .slice(0, 10)
-    .map((p) => `- [${p.title}](${SITE_URL}/insights/${p.slug}): ${p.excerpt}`)
+    .map((p) => `- [${p.title}](${SITE_URL}/insights/${p.slug}.md): ${p.excerpt}`)
     .join("\n");
 
   const body = `# Nafiz Anam
@@ -44,26 +44,28 @@ export async function GET() {
 
 ## Core pages
 
-- [About](${SITE_URL}/about): Background, career timeline, leadership experience, and values.
-- [Services](${SITE_URL}/services): Overview of all service lines.
-- [How I Work](${SITE_URL}/how-i-work): Engagement process, communication, and delivery approach.
-- [Case Studies](${SITE_URL}/case-studies): Real client engagements with measurable business outcomes.
-- [Insights](${SITE_URL}/insights): ${describeInsights(posts)}
-- [Contact](${SITE_URL}/contact): Get in touch or book a discovery call.
+- [About](${SITE_URL}/about.md): Background, career timeline, leadership experience, and values.
+- [Services](${SITE_URL}/services.md): Overview of all service lines.
+- [How I Work](${SITE_URL}/how-i-work.md): Engagement process, communication, and delivery approach.
+- [Case Studies](${SITE_URL}/case-studies.md): Real client engagements with measurable business outcomes.
+- [Insights](${SITE_URL}/insights.md): ${describeInsights(posts)}
+- [Contact](${SITE_URL}/contact.md): Get in touch or book a discovery call.
 
 ## Services
 
-- [Custom Software Development](${SITE_URL}/services/custom-software-development)
-- [SaaS Product Engineering](${SITE_URL}/services/saas-product-engineering)
-- [AI Automation & Business Systems](${SITE_URL}/services/ai-automation-business-systems)
-- [Technical Consulting & Architecture](${SITE_URL}/services/technical-consulting-architecture)
-- [Cloud Infrastructure & DevOps](${SITE_URL}/services/cloud-infrastructure-devops)
-- [Engineering Leadership](${SITE_URL}/services/engineering-leadership)
-- [Tracking & Analytics](${SITE_URL}/services/tracking-analytics)
-- [Ecommerce Engineering](${SITE_URL}/services/ecommerce-engineering)
+- [Custom Software Development](${SITE_URL}/services/custom-software-development.md)
+- [SaaS Product Engineering](${SITE_URL}/services/saas-product-engineering.md)
+- [AI Automation & Business Systems](${SITE_URL}/services/ai-automation-business-systems.md)
+- [Technical Consulting & Architecture](${SITE_URL}/services/technical-consulting-architecture.md)
+- [Cloud Infrastructure & DevOps](${SITE_URL}/services/cloud-infrastructure-devops.md)
+- [Engineering Leadership](${SITE_URL}/services/engineering-leadership.md)
+- [Tracking & Analytics](${SITE_URL}/services/tracking-analytics.md)
+- [Ecommerce Engineering](${SITE_URL}/services/ecommerce-engineering.md)
 ${recent ? `\n## Recent Insights\n\n${recent}\n` : ""}
 ## Machine-readable
 
+- [Full content in one file](${SITE_URL}/llms-full.txt): Every service, case study and article as markdown.
+- Every page also has a markdown twin: append .md to the URL, or send an Accept: text/markdown header.
 - [Sitemap](${SITE_URL}/sitemap.xml): Full list of indexable URLs.
 - [RSS feed](${SITE_URL}/feed.xml): Latest Insights articles.
 `;

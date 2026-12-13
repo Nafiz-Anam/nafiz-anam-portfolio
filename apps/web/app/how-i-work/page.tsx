@@ -20,7 +20,7 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
-  alternates: { canonical: "/how-i-work" },
+  alternates: { canonical: "/how-i-work", types: { "text/markdown": "/how-i-work.md" } },
   robots: { index: true, follow: true },
   openGraph: {
     type: "website",

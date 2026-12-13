@@ -16,7 +16,7 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
-  alternates: { canonical: "/insights" },
+  alternates: { canonical: "/insights", types: { "text/markdown": "/insights.md" } },
   robots: { index: true, follow: true },
   openGraph: {
     type: "website",

@@ -33,7 +33,7 @@ export function generateMetadata({ searchParams }: PageProps): Metadata {
   return {
     title: { absolute: TITLE },
     description: DESCRIPTION,
-    alternates: { canonical },
+    alternates: { canonical, types: { "text/markdown": "/case-studies.md" } },
     robots: { index: true, follow: true },
     openGraph: {
       type: "website",
