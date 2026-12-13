@@ -21,11 +21,11 @@ jobs:
     needs: ci
     runs-on: [self-hosted, portfolio-vps]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           clean: false
 
-      - uses: docker/login-action@v3
+      - uses: docker/login-action@v4
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
