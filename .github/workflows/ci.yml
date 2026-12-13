@@ -21,12 +21,14 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: pnpm/action-setup@v6
-
       - uses: actions/setup-node@v7
         with:
           node-version: 20
-          cache: pnpm
+
+      # pnpm/action-setup's self-installer shells out to the runner's bundled node24 npm, which is broken on this
+      # self-hosted runner. Corepack (ships with Node 20) installs the version pinned in package.json instead.
+      - name: Enable pnpm via corepack
+        run: corepack enable
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
