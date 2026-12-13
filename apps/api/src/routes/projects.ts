@@ -3,6 +3,7 @@ import { prisma } from "@portfolio/db";
 import { createProjectSchema, updateProjectSchema } from "@portfolio/types";
 import { requireAuth } from "../middleware/requireAuth";
 import { revalidate } from "../lib/revalidate";
+import { submitIndexNow } from "../lib/indexnow";
 
 const PROJECT_PATHS = ["/", "/case-studies", "/case-studies/[slug]", "/sitemap.xml", "/llms.txt", "/llms-full.txt"];
 
@@ -138,6 +139,7 @@ projectsRouter.post("/", requireAuth, async (req, res) => {
 
   const project = await prisma.project.create({ data: data as Parameters<typeof prisma.project.create>[0]["data"] });
   void revalidate(PROJECT_PATHS);
+  if (project.status === "published") void submitIndexNow([`/case-studies/${project.slug}`, `/case-studies/${project.slug}.md`, "/case-studies"]);
   res.status(201).json(project);
 });
 
@@ -156,11 +158,13 @@ projectsRouter.patch("/:id", requireAuth, async (req, res) => {
     data: data as Parameters<typeof prisma.project.update>[0]["data"],
   });
   void revalidate(PROJECT_PATHS);
+  if (project.status === "published") void submitIndexNow([`/case-studies/${project.slug}`, `/case-studies/${project.slug}.md`, "/case-studies"]);
   res.json(project);
 });
 
 projectsRouter.delete("/:id", requireAuth, async (req, res) => {
-  await prisma.project.delete({ where: { id: req.params.id } });
+  const removed = await prisma.project.delete({ where: { id: req.params.id } });
   void revalidate(PROJECT_PATHS);
+  if (removed.status === "published") void submitIndexNow([`/case-studies/${removed.slug}`, `/case-studies/${removed.slug}.md`, "/case-studies"]);
   res.status(204).send();
 });

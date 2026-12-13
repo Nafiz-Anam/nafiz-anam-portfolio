@@ -76,10 +76,7 @@ export const metadata: Metadata = {
     follow: true,
     googleBot: { index: true, follow: true, "max-image-preview": "large" },
   },
-  alternates: {
-    canonical: SITE_URL,
-    types: { "application/rss+xml": `${SITE_URL}/feed.xml` },
-  },
+  alternates: { canonical: SITE_URL },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -88,6 +85,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className={`${playfair.variable} ${jakarta.variable} ${jetbrains.variable} font-sans`}>
         {API_URL && <link rel="preconnect" href={API_URL} crossOrigin="anonymous" />}
         <link rel="preconnect" href="https://sst.nafizanam.com" />
+        {/* Page-level metadata `alternates` replaces the layout's, so the RSS link lives here to appear on every page. */}
+        <link rel="alternate" type="application/rss+xml" title="Nafiz Anam | Insights" href={`${SITE_URL}/feed.xml`} />
         <PersonJsonLd />
         <Suspense fallback={null}>
           <GoogleTagManager />

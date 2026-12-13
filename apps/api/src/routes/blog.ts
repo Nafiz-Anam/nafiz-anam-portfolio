@@ -3,6 +3,7 @@ import { prisma } from "@portfolio/db";
 import { createBlogPostSchema, updateBlogPostSchema } from "@portfolio/types";
 import { requireAuth } from "../middleware/requireAuth";
 import { revalidate } from "../lib/revalidate";
+import { submitIndexNow } from "../lib/indexnow";
 
 const BLOG_PATHS = ["/", "/insights", "/insights/[slug]", "/feed.xml", "/sitemap.xml", "/llms.txt", "/llms-full.txt"];
 
@@ -133,6 +134,7 @@ blogRouter.post("/", requireAuth, async (req, res) => {
 
   const post = await prisma.blogPost.create({ data: data as Parameters<typeof prisma.blogPost.create>[0]["data"] });
   void revalidate(BLOG_PATHS);
+  if (post.status === "published") void submitIndexNow([`/insights/${post.slug}`, `/insights/${post.slug}.md`, "/insights"]);
   res.status(201).json(post);
 });
 
@@ -151,11 +153,13 @@ blogRouter.patch("/:id", requireAuth, async (req, res) => {
     data: data as Parameters<typeof prisma.blogPost.update>[0]["data"],
   });
   void revalidate(BLOG_PATHS);
+  if (post.status === "published") void submitIndexNow([`/insights/${post.slug}`, `/insights/${post.slug}.md`, "/insights"]);
   res.json(post);
 });
 
 blogRouter.delete("/:id", requireAuth, async (req, res) => {
-  await prisma.blogPost.delete({ where: { id: req.params.id } });
+  const removed = await prisma.blogPost.delete({ where: { id: req.params.id } });
   void revalidate(BLOG_PATHS);
+  if (removed.status === "published") void submitIndexNow([`/insights/${removed.slug}`, `/insights/${removed.slug}.md`, "/insights"]);
   res.status(204).send();
 });
