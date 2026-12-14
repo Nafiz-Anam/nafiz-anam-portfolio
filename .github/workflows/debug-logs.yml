@@ -1,0 +1,16 @@
+name: Debug API Logs
+
+on:
+  workflow_dispatch:
+    inputs:
+      lines:
+        description: Number of log lines to fetch
+        default: "100"
+
+jobs:
+  logs:
+    runs-on: [self-hosted, portfolio-vps]
+    steps:
+      - name: API container logs
+        working-directory: /opt/portfolio
+        run: docker compose logs api --tail=${{ github.event.inputs.lines }} --no-log-prefix
