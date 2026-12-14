@@ -73,7 +73,7 @@ export async function createCalendarEvent(
     timezone: string;
     ownerEmail: string;
   }
-): Promise<string> {
+): Promise<{ eventId: string; meetLink?: string }> {
   const cal = await getCalendarClient(refreshToken);
   const end = new Date(params.scheduledAt.getTime() + params.durationMins * 60_000);
   const { data } = await cal.events.insert({
@@ -109,7 +109,10 @@ export async function createCalendarEvent(
       extendedProperties: { private: { source: "nafizanam-portfolio", bookingId: params.bookingId } },
     },
   });
-  return data.id ?? stableEventId(params.bookingId);
+  const meetLink = data.conferenceData?.entryPoints?.find(
+    (e) => e.entryPointType === "video"
+  )?.uri ?? undefined;
+  return { eventId: data.id ?? stableEventId(params.bookingId), meetLink };
 }
 
 export async function deleteCalendarEvent(refreshToken: string, eventId: string): Promise<void> {

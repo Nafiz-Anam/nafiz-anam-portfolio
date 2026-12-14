@@ -192,6 +192,7 @@ bookingRouter.post("/", bookingLimit, async (req, res) => {
   const ownerEmail = await getStoredEmail();
 
   let googleEventId: string | undefined;
+  let meetLink: string | undefined;
 
   if (refreshToken) {
     const settings = await getBookingSettings();
@@ -219,7 +220,7 @@ bookingRouter.post("/", bookingLimit, async (req, res) => {
 
   if (refreshToken) {
     try {
-      const eventId = await createCalendarEvent(refreshToken, {
+      const result = await createCalendarEvent(refreshToken, {
         bookingId: booking.id,
         name,
         email,
@@ -228,18 +229,19 @@ bookingRouter.post("/", bookingLimit, async (req, res) => {
         timezone,
         ownerEmail,
       });
-      await prisma.booking.update({ where: { id: booking.id }, data: { googleEventId: eventId } });
-      googleEventId = eventId;
+      await prisma.booking.update({ where: { id: booking.id }, data: { googleEventId: result.eventId } });
+      googleEventId = result.eventId;
+      meetLink = result.meetLink;
     } catch (err) {
       console.error("[Booking] createCalendarEvent failed", err);
     }
   }
 
   // Fire-and-forget — never let email failures affect the booking response
-  sendConfirmationEmail({ name, email, scheduledAt: scheduled, durationMins, timezone }).catch((err) => {
+  sendConfirmationEmail({ name, email, scheduledAt: scheduled, durationMins, timezone, meetLink }).catch((err) => {
     console.error("[Booking] visitor confirmation email failed", err);
   });
-  notifyOwnerNewBooking({ name, email, message, scheduledAt: scheduled, durationMins, timezone }).catch((err) => {
+  notifyOwnerNewBooking({ name, email, message, scheduledAt: scheduled, durationMins, timezone, meetLink }).catch((err) => {
     console.error("[Booking] owner notification email failed", err);
   });
 
@@ -361,6 +363,7 @@ async function sendConfirmationEmail(params: {
   scheduledAt: Date;
   durationMins: number;
   timezone: string;
+  meetLink?: string;
 }) {
   const mail = await getMailTransport();
   if (!mail) return;
@@ -370,6 +373,10 @@ async function sendConfirmationEmail(params: {
     timeStyle: "short",
     timeZone: params.timezone,
   });
+
+  const meetLine = params.meetLink
+    ? `Google Meet: ${params.meetLink}`
+    : `You'll receive a Google Calendar invite shortly with a meeting link.`;
 
   await mail.transporter.sendMail({  // caller wraps in .catch()
     from: mail.from,
@@ -382,7 +389,7 @@ async function sendConfirmationEmail(params: {
       ``,
       `Date & time: ${dateStr} (${params.timezone})`,
       ``,
-      `You'll receive a Google Calendar invite shortly with a meeting link.`,
+      meetLine,
       ``,
       `If you need to reschedule, email hi@nafizanam.com.`,
       ``,
@@ -397,8 +404,11 @@ async function sendConfirmationEmail(params: {
           ["Date & time", `${dateStr}`],
           ["Timezone", params.timezone],
           ["Duration", `${params.durationMins} min`],
+          ...(params.meetLink ? [["Google Meet", `<a href="${params.meetLink}" style="color:#E8623C;">${params.meetLink}</a>`] as [string, string]] : []),
         ]),
-        paragraph(`You'll receive a Google Calendar invite shortly with a meeting link.`),
+        params.meetLink
+          ? ""
+          : paragraph(`You'll receive a Google Calendar invite shortly with a meeting link.`),
         paragraph(`If you need to reschedule, email <a href="mailto:hi@nafizanam.com" style="color:#E8623C;">hi@nafizanam.com</a>.`),
       ].join(""),
     ),
@@ -412,6 +422,7 @@ async function notifyOwnerNewBooking(params: {
   scheduledAt: Date;
   durationMins: number;
   timezone: string;
+  meetLink?: string;
 }) {
   const notifyEmail = await getNotifyEmail();
   const mail = await getMailTransport();
@@ -432,6 +443,7 @@ async function notifyOwnerNewBooking(params: {
       `Email: ${params.email}`,
       `Date & time: ${dateStr} (${params.timezone})`,
       `Duration: ${params.durationMins} min`,
+      params.meetLink ? `Google Meet: ${params.meetLink}` : "",
       params.message ? `\nMessage:\n${params.message}` : "",
     ].join("\n"),
     html: emailShell(
@@ -442,6 +454,7 @@ async function notifyOwnerNewBooking(params: {
           ["Email", `<a href="mailto:${params.email}" style="color:#E8623C;">${params.email}</a>`],
           ["Date & time", `${dateStr} (${params.timezone})`],
           ["Duration", `${params.durationMins} min`],
+          ...(params.meetLink ? [["Google Meet", `<a href="${params.meetLink}" style="color:#E8623C;">${params.meetLink}</a>`] as [string, string]] : []),
         ]),
         params.message ? paragraph(`<strong>Message:</strong><br>${params.message}`) : "",
       ].join(""),
