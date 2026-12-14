@@ -208,7 +208,7 @@ function WhoShouldReachOut() {
 }
 
 /* ═══════════════════════════════════════════════════════════
-   SECTION 3 — Project Inquiry Form
+   SECTION 3 — Project Inquiry Form (Multi-Step)
 ═══════════════════════════════════════════════════════════ */
 interface FormState {
   name: string;
@@ -243,7 +243,7 @@ function FormField({
 }) {
   return (
     <div className="flex flex-col gap-2.5">
-      <label className="text-[10px] font-bold uppercase tracking-[0.16em] text-foreground/40">
+      <label className="text-[10px] font-bold uppercase tracking-[0.16em] text-foreground/58">
         {label}
         {required && <span className="ml-1 text-accent">*</span>}
       </label>
@@ -252,31 +252,36 @@ function FormField({
   );
 }
 
-const inputClass =
-  "w-full rounded-[5px] border border-foreground/[0.10] bg-panel px-5 py-4 text-[14px] text-foreground placeholder:text-foreground/22 transition-colors duration-150 focus:border-accent/50 focus:outline-none";
-
-const selectClass =
-  "w-full appearance-none rounded-[5px] border border-foreground/[0.10] bg-panel px-5 py-4 text-[14px] text-foreground transition-colors duration-150 focus:border-accent/50 focus:outline-none";
-
-function SelectWrapper({ children }: { children: React.ReactNode }) {
+function ReviewItem({
+  label,
+  value,
+  multiline = false,
+}: {
+  label: string;
+  value: string;
+  multiline?: boolean;
+}) {
   return (
-    <div className="relative">
-      {children}
-      <svg
-        className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-foreground/30"
-        width="12"
-        height="12"
-        viewBox="0 0 12 12"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
+    <div className="flex flex-col gap-0.5">
+      <p className="text-[9px] font-bold uppercase tracking-[0.14em] text-foreground/50">
+        {label}
+      </p>
+      <p
+        className={`text-[13px] font-medium text-foreground/85 ${
+          multiline ? "leading-[1.7]" : ""
+        }`}
       >
-        <path d="M2 4l4 4 4-4" />
-      </svg>
+        {value}
+      </p>
     </div>
   );
 }
+
+const inputClass =
+  "w-full rounded-[5px] border border-foreground/[0.12] bg-background px-5 py-4 text-[14px] text-foreground placeholder:text-foreground/40 transition-colors duration-150 focus:border-accent/50 focus:outline-none";
+
+const selectClass =
+  "w-full appearance-none rounded-[5px] border border-foreground/[0.12] bg-background px-5 py-4 text-[14px] text-foreground/80 transition-colors duration-150 focus:border-accent/50 focus:outline-none";
 
 const PROJECT_TYPE_OPTIONS = [
   { value: "new-mvp", label: "New product / MVP build" },
@@ -306,12 +311,36 @@ const TIMELINE_OPTIONS = [
   { value: "flexible", label: "Flexible, still exploring" },
 ];
 
-function labelFor(options: readonly { value: string; label: string }[], value: string) {
+function labelFor(
+  options: readonly { value: string; label: string }[],
+  value: string
+) {
   return options.find((o) => o.value === value)?.label ?? value;
 }
 
+const STEP_CONFIG = [
+  {
+    message: "Let's start with the basics",
+    sub: "Who should I reply to?",
+  },
+  {
+    message: "Tell me about your project",
+    sub: "What problem needs solving?",
+  },
+] as const;
+
+const TOTAL_STEPS = 2;
+
+const slideVariants = {
+  enter: (d: number) => ({ x: d * 56, opacity: 0 }),
+  center: { x: 0, opacity: 1 },
+  exit: (d: number) => ({ x: d * -56, opacity: 0 }),
+};
+
 function ProjectInquiryForm() {
   const [form, setForm] = useState<FormState>(INITIAL_FORM);
+  const [step, setStep] = useState(0);
+  const [direction, setDirection] = useState(1);
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
@@ -319,7 +348,7 @@ function ProjectInquiryForm() {
   const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
   const [turnstileActive, setTurnstileActive] = useState(false);
   const started = useRef(false);
-  const formRef = useRef<HTMLFormElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
 
   const markStarted = () => {
     if (started.current) return;
@@ -327,10 +356,8 @@ function ProjectInquiryForm() {
     trackEvent("form_start", { form_name: "contact_page" });
   };
 
-  // Mount Turnstile (and its challenge-platform scripts/iframes) only once
-  // the form nears the viewport, not unconditionally on page load.
   useEffect(() => {
-    const el = formRef.current;
+    const el = containerRef.current;
     if (!el || typeof IntersectionObserver === "undefined") {
       setTurnstileActive(true);
       return;
@@ -348,34 +375,39 @@ function ProjectInquiryForm() {
     return () => observer.disconnect();
   }, []);
 
-  const set = (field: keyof FormState) => (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
-  ) => {
-    markStarted();
-    setForm((prev) => ({ ...prev, [field]: e.target.value }));
-    if (errors[field]) setErrors((prev) => ({ ...prev, [field]: "" }));
-  };
+  const set =
+    (field: keyof FormState) =>
+    (
+      e: React.ChangeEvent<
+        HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+      >
+    ) => {
+      markStarted();
+      setForm((prev) => ({ ...prev, [field]: e.target.value }));
+      if (errors[field]) setErrors((prev) => ({ ...prev, [field]: "" }));
+    };
 
   const setField = (field: keyof FormState) => (v: string) => {
     markStarted();
-    if (field === "budget") trackEvent("form_field_budget_selected", { budget_range: v });
+    if (field === "budget")
+      trackEvent("form_field_budget_selected", { budget_range: v });
     setForm((prev) => ({ ...prev, [field]: v }));
     if (errors[field]) setErrors((prev) => ({ ...prev, [field]: "" }));
   };
 
-  const validate = () => {
+  const validateStep = (s: number) => {
     const errs: Partial<FormState> = {};
-    if (!form.name.trim()) errs.name = "Name is required";
-    if (!form.email.trim()) errs.email = "Email is required";
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email))
-      errs.email = "Enter a valid email address";
-    if (!form.description.trim()) errs.description = "Tell me about your project";
+    if (s === 1) {
+      if (!form.name.trim()) errs.name = "Name is required";
+      if (!form.email.trim()) errs.email = "Email is required";
+      else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email))
+        errs.email = "Enter a valid email address";
+    }
     return errs;
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    const errs = validate();
+  const goNext = () => {
+    const errs = validateStep(step);
     if (Object.keys(errs).length > 0) {
       for (const [field, message] of Object.entries(errs)) {
         trackEvent("form_error", { field_name: field, error_type: message });
@@ -383,6 +415,25 @@ function ProjectInquiryForm() {
       setErrors(errs);
       return;
     }
+    setErrors({});
+    setDirection(1);
+    setStep((s) => Math.min(s + 1, TOTAL_STEPS));
+  };
+
+  const goBack = () => {
+    setErrors({});
+    setDirection(-1);
+    setStep((s) => Math.max(s - 1, 1));
+  };
+
+  const jumpTo = (s: number) => {
+    setErrors({});
+    setDirection(s < step ? -1 : 1);
+    setStep(s);
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
     if (!turnstileToken) {
       setSubmitError("Please complete the verification check.");
       return;
@@ -395,9 +446,13 @@ function ProjectInquiryForm() {
         company: form.company.trim() || null,
         email: form.email.trim(),
         phone: form.phone.trim() || null,
-        category: form.projectType ? labelFor(PROJECT_TYPE_OPTIONS, form.projectType) : null,
+        category: form.projectType
+          ? labelFor(PROJECT_TYPE_OPTIONS, form.projectType)
+          : null,
         budget: form.budget ? labelFor(BUDGET_OPTIONS, form.budget) : null,
-        timeline: form.timeline ? labelFor(TIMELINE_OPTIONS, form.timeline) : null,
+        timeline: form.timeline
+          ? labelFor(TIMELINE_OPTIONS, form.timeline)
+          : null,
         message: form.description.trim(),
         turnstileToken,
       });
@@ -409,11 +464,17 @@ function ProjectInquiryForm() {
       setSubmitted(true);
     } catch (err) {
       const message = (err as { message?: string })?.message;
-      setSubmitError(message || "Something went wrong. Please try again or email me directly.");
+      setSubmitError(
+        message ||
+          "Something went wrong. Please try again or email me directly."
+      );
     } finally {
       setSubmitting(false);
     }
   };
+
+  const stepCfg = STEP_CONFIG[step - 1] ?? STEP_CONFIG[0]!;
+  const progressPct = (step / TOTAL_STEPS) * 100;
 
   return (
     <section id="inquiry" className="bg-texture-lines bg-background px-6 py-28 lg:px-16">
@@ -438,15 +499,19 @@ function ProjectInquiryForm() {
           <Reveal>
             <AnimatePresence mode="wait">
               {submitted ? (
+                /* ── Success state ── */
                 <m.div
                   key="success"
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
+                  initial={{ opacity: 0, scale: 0.97 }}
+                  animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.4 }}
                   className="flex flex-col items-start gap-6 rounded-[5px] border border-emerald-400/20 bg-emerald-400/[0.05] px-10 py-14"
                 >
-                  <div
+                  <m.div
+                    initial={{ scale: 0, opacity: 0 }}
+                    animate={{ scale: 1, opacity: 1 }}
+                    transition={{ delay: 0.15, type: "spring", stiffness: 300, damping: 20 }}
                     className="flex h-10 w-10 items-center justify-center rounded-full"
                     style={{ background: "hsl(var(--accent) / 0.12)" }}
                   >
@@ -462,7 +527,7 @@ function ProjectInquiryForm() {
                     >
                       <polyline points="20 6 9 17 4 12" />
                     </svg>
-                  </div>
+                  </m.div>
                   <div>
                     <h3 className="mb-3 text-[22px] font-bold tracking-tight text-foreground">
                       Message received.
@@ -477,141 +542,399 @@ function ProjectInquiryForm() {
                     </p>
                   </div>
                   <button
-                    onClick={() => { setForm(INITIAL_FORM); setSubmitted(false); }}
+                    onClick={() => {
+                      setForm(INITIAL_FORM);
+                      setSubmitted(false);
+                      setStep(0);
+                      setDirection(1);
+                    }}
                     className="text-[11px] font-bold uppercase tracking-[0.14em] text-accent transition-opacity hover:opacity-70"
                   >
                     Send another message
                   </button>
                 </m.div>
               ) : (
-                <m.form
-                  key="form"
-                  ref={formRef}
-                  onSubmit={handleSubmit}
-                  className="flex flex-col gap-7"
+                /* ── Multi-step form card ── */
+                <m.div
+                  key="multistep"
+                  ref={containerRef}
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.4 }}
+                  className="rounded-[5px] border border-foreground/[0.08]"
                 >
-                  {/* Row 1: Name + Company */}
-                  <div className="grid grid-cols-1 gap-7 sm:grid-cols-2">
-                    <FormField label="Full Name" required>
-                      <div>
-                        <input
-                          type="text"
-                          placeholder="Alex Johnson"
-                          value={form.name}
-                          onChange={set("name")}
-                          className={`${inputClass} ${errors.name ? "border-red-400/50" : ""}`}
-                        />
-                        {errors.name && (
-                          <p className="mt-1.5 text-[11px] text-red-500/80">{errors.name}</p>
-                        )}
-                      </div>
-                    </FormField>
-                    <FormField label="Company / Organisation">
-                      <input
-                        type="text"
-                        placeholder="Acme Inc."
-                        value={form.company}
-                        onChange={set("company")}
-                        className={inputClass}
-                      />
-                    </FormField>
-                  </div>
-
-                  {/* Row 2: Email + Phone */}
-                  <div className="grid grid-cols-1 gap-7 sm:grid-cols-2">
-                    <FormField label="Email Address" required>
-                      <div>
-                        <input
-                          type="email"
-                          placeholder="alex@company.com"
-                          value={form.email}
-                          onChange={set("email")}
-                          className={`${inputClass} ${errors.email ? "border-red-400/50" : ""}`}
-                        />
-                        {errors.email && (
-                          <p className="mt-1.5 text-[11px] text-red-500/80">{errors.email}</p>
-                        )}
-                      </div>
-                    </FormField>
-                    <FormField label="Phone (Optional)">
-                      <input
-                        type="tel"
-                        placeholder="+1 555 000 0000"
-                        value={form.phone}
-                        onChange={set("phone")}
-                        className={inputClass}
-                      />
-                    </FormField>
-                  </div>
-
-                  {/* Row 3: Project Type */}
-                  <FormField label="Project Type">
-                    <Select
-                      value={form.projectType}
-                      onChange={setField("projectType")}
-                      placeholder="Select a project type…"
-                      options={PROJECT_TYPE_OPTIONS}
-                      buttonClassName={selectClass}
+                  {/* Progress bar — hidden on intro (step 0) */}
+                  <m.div
+                    animate={{ height: step > 0 ? 3 : 0 }}
+                    transition={{ duration: 0.4, ease: "easeInOut" }}
+                    className="relative w-full overflow-hidden bg-foreground/[0.06]"
+                  >
+                    <m.div
+                      className="absolute left-0 top-0 h-full"
+                      style={{ background: "hsl(var(--accent))" }}
+                      initial={{ width: "0%" }}
+                      animate={{ width: step > 0 ? `${progressPct}%` : "0%" }}
+                      transition={{ duration: 0.5, ease: "easeInOut" }}
                     />
-                  </FormField>
+                  </m.div>
 
-                  {/* Row 4: Budget + Timeline */}
-                  <div className="grid grid-cols-1 gap-7 sm:grid-cols-2">
-                    <FormField label="Estimated Budget (Optional)">
-                      <Select
-                        value={form.budget}
-                        onChange={setField("budget")}
-                        placeholder="Select a range…"
-                        options={BUDGET_OPTIONS}
-                        buttonClassName={selectClass}
-                      />
-                    </FormField>
-                    <FormField label="Desired Timeline (Optional)">
-                      <Select
-                        value={form.timeline}
-                        onChange={setField("timeline")}
-                        placeholder="Select a timeline…"
-                        options={TIMELINE_OPTIONS}
-                        buttonClassName={selectClass}
-                      />
-                    </FormField>
-                  </div>
+                  <div className="p-8 sm:p-10">
+                    <AnimatePresence mode="wait">
+                      {step === 0 ? (
+                        /* ── Step 0: Intro ── */
+                        <m.div
+                          key="intro"
+                          initial={{ opacity: 0, y: 10 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, x: -40 }}
+                          transition={{ duration: 0.35, ease: "easeOut" }}
+                          className="flex flex-col gap-10 py-6"
+                        >
+                          {/* Headline block */}
+                          <div className="flex flex-col gap-5">
+                            <div className="flex items-center gap-3">
+                              <span className="inline-flex h-[26px] items-center rounded-[3px] bg-foreground/[0.05] px-3 text-[9px] font-bold uppercase tracking-[0.18em] text-foreground/45">
+                                No commitment
+                              </span>
+                              <span className="inline-flex h-[26px] items-center rounded-[3px] bg-foreground/[0.05] px-3 text-[9px] font-bold uppercase tracking-[0.18em] text-foreground/45">
+                                Reply in 24h
+                              </span>
+                            </div>
 
-                  {/* Project description */}
-                  <FormField label="Project Description" required>
-                    <div>
-                      <textarea
-                        rows={6}
-                        placeholder="Tell me about your project, the problem you're solving, where you are now, and what success looks like."
-                        value={form.description}
-                        onChange={set("description")}
-                        className={`${inputClass} resize-none ${errors.description ? "border-red-400/50" : ""}`}
-                      />
-                      {errors.description && (
-                        <p className="mt-1.5 text-[11px] text-red-500/80">{errors.description}</p>
-                      )}
+                            <h3
+                              className="font-bold leading-[1.1] tracking-tight text-foreground"
+                              style={{ fontSize: "clamp(24px, 2.8vw, 38px)" }}
+                            >
+                              Let's figure out what
+                              <br />
+                              <span className="font-serif italic text-accent">
+                                you need.
+                              </span>
+                            </h3>
+
+                            <p className="max-w-[460px] text-[15px] leading-[1.85] text-foreground/62">
+                              Four short questions about your project. Tell me
+                              what's broken, what you're building, or what
+                              decision you're stuck on — I read every inquiry
+                              personally.
+                            </p>
+                          </div>
+
+                          {/* What to expect */}
+                          <div className="flex flex-col gap-3">
+                            {[
+                              { n: "01", text: "Who you are & how to reach you" },
+                              { n: "02", text: "Your project & goals" },
+                            ].map(({ n, text }) => (
+                              <div key={n} className="flex items-center gap-4">
+                                <span className="font-mono text-[10px] font-bold tabular-nums text-accent/50">
+                                  {n}
+                                </span>
+                                <span className="text-[13px] text-foreground/60">
+                                  {text}
+                                </span>
+                              </div>
+                            ))}
+                          </div>
+
+                          {/* CTA */}
+                          <div>
+                            <m.button
+                              type="button"
+                              onClick={() => {
+                                setDirection(1);
+                                setStep(1);
+                              }}
+                              whileHover={{ scale: 1.02 }}
+                              whileTap={{ scale: 0.97 }}
+                              className="flex items-center gap-3 rounded-[5px] bg-accent px-9 py-4 text-[11px] font-bold uppercase tracking-[0.16em] text-accent-foreground hover:opacity-90"
+                            >
+                              Get Started
+                              <svg
+                                width="12"
+                                height="12"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="2.5"
+                                strokeLinecap="round"
+                              >
+                                <polyline points="9 18 15 12 9 6" />
+                              </svg>
+                            </m.button>
+                          </div>
+                        </m.div>
+                      ) : (
+                        /* ── Steps 1–4 ── */
+                        <m.div
+                          key="form"
+                          initial={{ opacity: 0, x: 40 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          exit={{ opacity: 0 }}
+                          transition={{ duration: 0.35, ease: "easeOut" }}
+                        >
+                    {/* Step header */}
+                    <div className="mb-8 flex items-start justify-between gap-6">
+                      <AnimatePresence mode="wait">
+                        <m.div
+                          key={step}
+                          initial={{ opacity: 0, y: -10 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: 10 }}
+                          transition={{ duration: 0.25, ease: "easeOut" }}
+                          className="flex flex-col gap-1"
+                        >
+                          <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-foreground/50">
+                            Step {step} of {TOTAL_STEPS}
+                          </p>
+                          <p className="text-[20px] font-bold tracking-tight text-foreground">
+                            {stepCfg.message}
+                          </p>
+                          <p className="text-[13px] text-foreground/62">
+                            {stepCfg.sub}
+                          </p>
+                        </m.div>
+                      </AnimatePresence>
+
+                      {/* Animated dot indicators */}
+                      <div className="flex shrink-0 items-center gap-1.5 pt-1">
+                        {Array.from({ length: TOTAL_STEPS }, (_, i) => {
+                          const idx = i + 1;
+                          const isCompleted = idx < step;
+                          const isCurrent = idx === step;
+                          return (
+                            <m.div
+                              key={i}
+                              animate={{
+                                width: isCurrent ? 20 : 7,
+                                opacity: idx > step ? 0.2 : 1,
+                              }}
+                              transition={{ duration: 0.3, ease: "easeInOut" }}
+                              className="h-[7px] rounded-full"
+                              style={{
+                                background:
+                                  isCompleted || isCurrent
+                                    ? "hsl(var(--accent))"
+                                    : "hsl(var(--foreground) / 0.14)",
+                              }}
+                            />
+                          );
+                        })}
+                      </div>
                     </div>
-                  </FormField>
 
-                  {turnstileActive && <Turnstile onVerify={setTurnstileToken} />}
+                    <form onSubmit={handleSubmit}>
+                      {/* Sliding step content */}
+                      <div>
+                        <AnimatePresence mode="wait" custom={direction}>
+                          <m.div
+                            key={step}
+                            custom={direction}
+                            variants={slideVariants}
+                            initial="enter"
+                            animate="center"
+                            exit="exit"
+                            transition={{ duration: 0.32, ease: "easeInOut" }}
+                            className="flex flex-col gap-6"
+                          >
+                            {/* ── Step 1: Who are you? ── */}
+                            {step === 1 && (
+                              <>
+                                <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                                  <FormField label="Full Name" required>
+                                    <div>
+                                      <input
+                                        type="text"
+                                        placeholder="Alex Johnson"
+                                        value={form.name}
+                                        onChange={set("name")}
+                                        className={`${inputClass} ${errors.name ? "border-red-400/50" : ""}`}
+                                      />
+                                      {errors.name && (
+                                        <m.p
+                                          initial={{ opacity: 0, y: -4 }}
+                                          animate={{ opacity: 1, y: 0 }}
+                                          className="mt-1.5 text-[11px] text-red-500/80"
+                                        >
+                                          {errors.name}
+                                        </m.p>
+                                      )}
+                                    </div>
+                                  </FormField>
+                                  <FormField label="Company / Organisation">
+                                    <input
+                                      type="text"
+                                      placeholder="Acme Inc."
+                                      value={form.company}
+                                      onChange={set("company")}
+                                      className={inputClass}
+                                    />
+                                  </FormField>
+                                </div>
+                                <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                                  <FormField label="Email Address" required>
+                                    <div>
+                                      <input
+                                        type="email"
+                                        placeholder="alex@company.com"
+                                        value={form.email}
+                                        onChange={set("email")}
+                                        className={`${inputClass} ${errors.email ? "border-red-400/50" : ""}`}
+                                      />
+                                      {errors.email && (
+                                        <m.p
+                                          initial={{ opacity: 0, y: -4 }}
+                                          animate={{ opacity: 1, y: 0 }}
+                                          className="mt-1.5 text-[11px] text-red-500/80"
+                                        >
+                                          {errors.email}
+                                        </m.p>
+                                      )}
+                                    </div>
+                                  </FormField>
+                                  <FormField label="WhatsApp Number (Optional)">
+                                    <input
+                                      type="tel"
+                                      placeholder="+1 555 000 0000"
+                                      value={form.phone}
+                                      onChange={set("phone")}
+                                      className={inputClass}
+                                    />
+                                  </FormField>
+                                </div>
+                              </>
+                            )}
 
-                  {/* Submit */}
-                  <div className="pt-2">
-                    {submitError && (
-                      <p className="mb-4 text-[13px] text-red-500/90">{submitError}</p>
-                    )}
-                    <Button
-                      type="submit"
-                      disabled={submitting}
-                      className="w-full rounded-[5px] bg-accent py-4 text-xs font-bold uppercase tracking-wide text-accent-foreground hover:bg-accent/90 disabled:opacity-60 sm:w-auto sm:px-12"
-                    >
-                      {submitting ? "Sending…" : "Send Inquiry"}
-                    </Button>
-                    <p className="mt-4 text-[11px] leading-[1.7] text-foreground/28">
-                      No spam. No commitment. I'll respond within one business day.
-                    </p>
+                            {/* ── Step 2: Your project ── */}
+                            {step === 2 && (
+                              <>
+                                <FormField label="Project Type">
+                                  <Select
+                                    value={form.projectType}
+                                    onChange={setField("projectType")}
+                                    placeholder="Select a project type…"
+                                    options={PROJECT_TYPE_OPTIONS}
+                                    buttonClassName={selectClass}
+                                  />
+                                </FormField>
+                                <FormField label="Project Description">
+                                  <textarea
+                                    rows={5}
+                                    placeholder="Tell me about your project, the problem you're solving, where you are now, and what success looks like."
+                                    value={form.description}
+                                    onChange={set("description")}
+                                    className={`${inputClass} resize-none`}
+                                  />
+                                </FormField>
+                                {turnstileActive && (
+                                  <Turnstile onVerify={setTurnstileToken} />
+                                )}
+                              </>
+                            )}
+                          </m.div>
+                        </AnimatePresence>
+                      </div>
+
+                      {/* Navigation */}
+                      <div
+                        className={`mt-8 flex items-center ${
+                          step > 1 ? "justify-between" : "justify-end"
+                        }`}
+                      >
+                        {step > 1 && (
+                          <m.button
+                            type="button"
+                            onClick={goBack}
+                            whileTap={{ scale: 0.95 }}
+                            className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-foreground/35 transition-colors hover:text-foreground/60"
+                          >
+                            <svg
+                              width="11"
+                              height="11"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="2.5"
+                              strokeLinecap="round"
+                            >
+                              <polyline points="15 18 9 12 15 6" />
+                            </svg>
+                            Back
+                          </m.button>
+                        )}
+
+                        {step < TOTAL_STEPS ? (
+                          <m.button
+                            type="button"
+                            onClick={goNext}
+                            whileHover={{ scale: 1.02 }}
+                            whileTap={{ scale: 0.96 }}
+                            className="flex items-center gap-2.5 rounded-[5px] bg-accent px-8 py-3.5 text-[11px] font-bold uppercase tracking-[0.14em] text-accent-foreground hover:opacity-90"
+                          >
+                            Continue
+                            <svg
+                              width="11"
+                              height="11"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="2.5"
+                              strokeLinecap="round"
+                            >
+                              <polyline points="9 18 15 12 9 6" />
+                            </svg>
+                          </m.button>
+                        ) : (
+                          <div className="flex flex-col items-end gap-2">
+                            {submitError && (
+                              <m.p
+                                initial={{ opacity: 0 }}
+                                animate={{ opacity: 1 }}
+                                className="text-[13px] text-red-500/90"
+                              >
+                                {submitError}
+                              </m.p>
+                            )}
+                            <m.button
+                              type="submit"
+                              disabled={submitting}
+                              whileHover={submitting ? {} : { scale: 1.02 }}
+                              whileTap={submitting ? {} : { scale: 0.96 }}
+                              className="flex items-center gap-2.5 rounded-[5px] bg-accent px-10 py-3.5 text-[11px] font-bold uppercase tracking-[0.14em] text-accent-foreground hover:opacity-90 disabled:opacity-60"
+                            >
+                              {submitting ? (
+                                "Sending…"
+                              ) : (
+                                <>
+                                  Send Inquiry
+                                  <svg
+                                    width="11"
+                                    height="11"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    strokeWidth="2.5"
+                                    strokeLinecap="round"
+                                  >
+                                    <line x1="22" y1="2" x2="11" y2="13" />
+                                    <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                                  </svg>
+                                </>
+                              )}
+                            </m.button>
+                            <p className="text-[11px] text-foreground/28">
+                              No spam. No commitment. I'll respond within one business day.
+                            </p>
+                          </div>
+                        )}
+                      </div>
+                    </form>
+                        </m.div>
+                      )}
+                    </AnimatePresence>
                   </div>
-                </m.form>
+                </m.div>
               )}
             </AnimatePresence>
           </Reveal>
@@ -655,7 +978,9 @@ function ProjectInquiryForm() {
               </p>
               <a
                 href={`mailto:${CONTACT_EMAIL}`}
-                onClick={() => trackEvent("email_click", { location: "contact_side_panel" })}
+                onClick={() =>
+                  trackEvent("email_click", { location: "contact_side_panel" })
+                }
                 className="text-[13px] font-medium text-accent transition-opacity hover:opacity-75"
               >
                 {CONTACT_EMAIL}
@@ -670,7 +995,9 @@ function ProjectInquiryForm() {
                 href="https://wa.me/8801819758093"
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => trackEvent("whatsapp_click", { location: "contact_side_panel" })}
+                onClick={() =>
+                  trackEvent("whatsapp_click", { location: "contact_side_panel" })
+                }
                 className="text-[13px] font-medium text-accent transition-opacity hover:opacity-75"
               >
                 +880 1819-758093
@@ -761,17 +1088,31 @@ const CONNECT_ITEMS = [
   },
 ] as const;
 
-function ConnectCard({ icon, label, value, description }: { icon: React.ReactNode; label: string; value: string; description: string }) {
+function ConnectCard({
+  icon,
+  label,
+  value,
+  description,
+}: {
+  icon: React.ReactNode;
+  label: string;
+  value: string;
+  description: string;
+}) {
   return (
     <div className="flex h-full flex-col gap-5 rounded-[5px] border border-panel-foreground/[0.08] bg-background p-7 shadow-sm transition-all duration-200 hover:border-accent/40 hover:shadow-md">
       <div className="text-panel-foreground/40">{icon}</div>
       <div className="flex flex-col gap-1">
-        <p className="text-[9px] font-bold uppercase tracking-[0.18em] text-panel-foreground/30">{label}</p>
+        <p className="text-[9px] font-bold uppercase tracking-[0.18em] text-panel-foreground/30">
+          {label}
+        </p>
         <p className="text-[14px] font-semibold text-panel-foreground/80">{value}</p>
         <p className="text-[12px] text-panel-foreground/40">{description}</p>
       </div>
       <div className="mt-auto">
-        <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-accent">Open →</span>
+        <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-accent">
+          Open →
+        </span>
       </div>
     </div>
   );
@@ -797,13 +1138,28 @@ function OtherWaysToConnect() {
             if (item.label === "Booking Calendar") {
               return (
                 <Reveal key={item.label} delay={(i % 3) * 0.06}>
-                  <BookingButton location="contact_connect_card" className="block h-full w-full text-left">
-                    <ConnectCard icon={item.icon} label={item.label} value={item.value} description={item.description} />
+                  <BookingButton
+                    location="contact_connect_card"
+                    className="block h-full w-full text-left"
+                  >
+                    <ConnectCard
+                      icon={item.icon}
+                      label={item.label}
+                      value={item.value}
+                      description={item.description}
+                    />
                   </BookingButton>
                 </Reveal>
               );
             }
-            const inner = <ConnectCard icon={item.icon} label={item.label} value={item.value} description={item.description} />;
+            const inner = (
+              <ConnectCard
+                icon={item.icon}
+                label={item.label}
+                value={item.value}
+                description={item.description}
+              />
+            );
             return item.href ? (
               <Reveal key={item.label} delay={(i % 3) * 0.06}>
                 <a
@@ -811,7 +1167,10 @@ function OtherWaysToConnect() {
                   target={item.href.startsWith("http") ? "_blank" : undefined}
                   rel="noopener noreferrer"
                   onClick={() => {
-                    if (item.label === "Email") trackEvent("email_click", { location: "contact_connect_card" });
+                    if (item.label === "Email")
+                      trackEvent("email_click", {
+                        location: "contact_connect_card",
+                      });
                   }}
                   className="block h-full"
                 >
@@ -819,7 +1178,9 @@ function OtherWaysToConnect() {
                 </a>
               </Reveal>
             ) : (
-              <Reveal key={item.label} delay={(i % 3) * 0.06}>{inner}</Reveal>
+              <Reveal key={item.label} delay={(i % 3) * 0.06}>
+                {inner}
+              </Reveal>
             );
           })}
         </div>
@@ -876,17 +1237,14 @@ function WhatHappensNext() {
         <div className="grid grid-cols-1 gap-0 sm:grid-cols-2 lg:grid-cols-4">
           {STEPS.map((step, i) => (
             <Reveal key={step.number} delay={i * 0.08}>
-              <div className="relative flex flex-col gap-6 border-t-2 border-foreground/[0.08] pt-8 pr-0 lg:pr-10">
-                {/* Accent top border overlay */}
+              <div className="relative flex flex-col gap-6 border-t-2 border-foreground/[0.08] pr-0 pt-8 lg:pr-10">
                 <div
                   className="absolute left-0 top-[-2px] h-[2px] w-8"
                   style={{ background: "hsl(var(--accent))" }}
                 />
-
                 <span className="font-mono text-[11px] font-bold tabular-nums text-accent/60">
                   {step.number}
                 </span>
-
                 <div className="flex flex-col gap-3">
                   <h3 className="text-[16px] font-bold leading-snug tracking-tight text-foreground">
                     {step.title}
@@ -979,14 +1337,19 @@ function ContactFinalCTA() {
             style={{ fontSize: "clamp(30px, 4.5vw, 66px)" }}
           >
             Every real fix starts with{" "}
-            <span className="font-serif italic text-accent">a conversation.</span>
+            <span className="font-serif italic text-accent">
+              a conversation.
+            </span>
           </h2>
           <p className="max-w-[520px] text-[16px] leading-[1.88] text-foreground/48">
             Whether you already know exactly what's wrong, or just know that
             something is, let's talk about it before we talk about the solution.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
-            <BookingButton location="contact_final_cta" className="rounded-[5px] bg-accent px-10 py-4 text-xs font-bold uppercase tracking-wide text-accent-foreground transition-opacity hover:opacity-90">
+            <BookingButton
+              location="contact_final_cta"
+              className="rounded-[5px] bg-accent px-10 py-4 text-xs font-bold uppercase tracking-wide text-accent-foreground transition-opacity hover:opacity-90"
+            >
               Book Discovery Call
             </BookingButton>
             <a href="/case-studies">
@@ -1007,30 +1370,21 @@ function ContactFinalCTA() {
 /* ═══════════════════════════════════════════════════════════
    MAIN EXPORT
 ═══════════════════════════════════════════════════════════ */
-export function ContactPageTemplate({ config: _config = {} }: { config?: Record<string, string> }) {
+export function ContactPageTemplate({
+  config: _config = {},
+}: {
+  config?: Record<string, string>;
+}) {
   return (
     <div className="dark bg-background text-foreground">
-      {/* Hero */}
       <div className="bg-texture-lines">
         <ContactHero />
       </div>
-
-      {/* Who should reach out */}
       <WhoShouldReachOut />
-
-      {/* Form */}
       <ProjectInquiryForm />
-
-      {/* Other ways to connect — dark panel */}
       <OtherWaysToConnect />
-
-      {/* What happens next */}
       <WhatHappensNext />
-
-      {/* FAQ */}
       <FAQ />
-
-      {/* Final CTA */}
       <div className="bg-texture-lines">
         <ContactFinalCTA />
       </div>
