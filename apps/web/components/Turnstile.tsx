@@ -23,7 +23,9 @@ interface Props {
 export function Turnstile({ onVerify, className }: Props) {
   const containerRef = useRef<HTMLDivElement>(null);
   const widgetId = useRef<string | null>(null);
-  const [scriptLoaded, setScriptLoaded] = useState(false);
+  const [scriptLoaded, setScriptLoaded] = useState(
+    typeof window !== "undefined" && !!window.turnstile
+  );
 
   useEffect(() => {
     if (!scriptLoaded || !containerRef.current || !window.turnstile || !SITE_KEY) return;
