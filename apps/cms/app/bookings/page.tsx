@@ -1,10 +1,62 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Calendar, Clock, Mail, User, Trash2, Loader2, RefreshCw, X, ChevronLeft, ChevronRight } from "lucide-react";
+import { Calendar, Clock, Mail, User, Trash2, Loader2, RefreshCw, X, ChevronLeft, ChevronRight, AlertTriangle } from "lucide-react";
 import { type Booking } from "@portfolio/types";
 import { api } from "@/lib/api";
 import { Pagination } from "@/components/Pagination";
+
+function ConfirmModal({
+  title,
+  message,
+  confirmLabel,
+  variant = "danger",
+  onConfirm,
+  onClose,
+}: {
+  title: string;
+  message: string;
+  confirmLabel: string;
+  variant?: "danger" | "default";
+  onConfirm: () => void;
+  onClose: () => void;
+}) {
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+      <div className="absolute inset-0 bg-background/80 backdrop-blur-sm" onClick={onClose} />
+      <div className="relative z-10 w-full max-w-sm rounded-xl border border-border bg-background shadow-2xl">
+        <div className="flex items-start gap-3 p-5">
+          <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-red-500/15">
+            <AlertTriangle size={15} className="text-red-400" />
+          </div>
+          <div className="flex-1">
+            <p className="font-semibold text-sm">{title}</p>
+            <p className="mt-1 text-xs text-muted-foreground leading-relaxed">{message}</p>
+          </div>
+          <button onClick={onClose} className="shrink-0 text-muted-foreground hover:text-foreground">
+            <X size={15} />
+          </button>
+        </div>
+        <div className="flex justify-end gap-2 border-t border-border px-5 py-3">
+          <button
+            onClick={onClose}
+            className="rounded-md border border-border px-4 py-1.5 text-xs font-medium hover:bg-muted/30"
+          >
+            Cancel
+          </button>
+          <button
+            onClick={() => { onConfirm(); onClose(); }}
+            className={`rounded-md px-4 py-1.5 text-xs font-semibold text-white transition-opacity hover:opacity-90 ${
+              variant === "danger" ? "bg-red-500" : "bg-accent text-accent-foreground"
+            }`}
+          >
+            {confirmLabel}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 function formatDateTime(d: Date | string, tz?: string) {
   return new Date(d).toLocaleString("en-GB", {
@@ -131,6 +183,11 @@ export default function BookingsPage() {
   const [bookings, setBookings] = useState<Booking[]>([]);
   const [loading, setLoading] = useState(true);
   const [cancelling, setCancelling] = useState<string | null>(null);
+  const [deleting, setDeleting] = useState<string | null>(null);
+  const [confirmDialog, setConfirmDialog] = useState<{
+    title: string; message: string; confirmLabel: string; onConfirm: () => void;
+  } | null>(null);
+  const [pageError, setPageError] = useState<string | null>(null);
   const [rescheduling, setRescheduling] = useState<Booking | null>(null);
   const [filter, setFilter] = useState<"all" | "confirmed" | "cancelled">("all");
   const [page, setPage] = useState(1);
@@ -156,19 +213,43 @@ export default function BookingsPage() {
 
   function handlePage(p: number) { setPage(p); load(filter, p); }
 
-  async function cancelBooking(id: string) {
-    if (!confirm("Cancel this booking? The Google Calendar event will be deleted.")) return;
-    setCancelling(id);
-    try {
-      await api.delete(`/booking/${id}`);
-      setBookings((prev) =>
-        prev.map((b) => (b.id === id ? { ...b, status: "cancelled" as const } : b))
-      );
-    } catch {
-      alert("Failed to cancel booking.");
-    } finally {
-      setCancelling(null);
-    }
+  function cancelBooking(id: string) {
+    setConfirmDialog({
+      title: "Cancel booking",
+      message: "This will cancel the booking and delete the Google Calendar event. The client will receive a cancellation email.",
+      confirmLabel: "Cancel booking",
+      onConfirm: async () => {
+        setCancelling(id);
+        try {
+          await api.delete(`/booking/${id}`);
+          setBookings((prev) => prev.map((b) => (b.id === id ? { ...b, status: "cancelled" as const } : b)));
+        } catch {
+          setPageError("Failed to cancel booking. Please try again.");
+        } finally {
+          setCancelling(null);
+        }
+      },
+    });
+  }
+
+  function deleteBooking(id: string) {
+    setConfirmDialog({
+      title: "Permanently delete",
+      message: "This will permanently remove the booking record from the database. This cannot be undone.",
+      confirmLabel: "Delete permanently",
+      onConfirm: async () => {
+        setDeleting(id);
+        try {
+          await api.delete(`/booking/${id}/hard`);
+          setBookings((prev) => prev.filter((b) => b.id !== id));
+          setTotal((t) => t - 1);
+        } catch {
+          setPageError("Failed to delete booking. Please try again.");
+        } finally {
+          setDeleting(null);
+        }
+      },
+    });
   }
 
   const upcoming = bookings.filter(
@@ -177,6 +258,12 @@ export default function BookingsPage() {
 
   return (
     <div className="p-8">
+      {pageError && (
+        <div className="mb-4 flex items-center justify-between rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-400">
+          <span>{pageError}</span>
+          <button onClick={() => setPageError(null)} className="ml-4 hover:text-red-300"><X size={14} /></button>
+        </div>
+      )}
       <div className="mb-6 flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold">Bookings</h1>
@@ -281,24 +368,35 @@ export default function BookingsPage() {
                     )}
                   </td>
                   <td className="px-4 py-3">
-                    {booking.status === "confirmed" && (
-                      <div className="flex items-center gap-1">
-                        <button
-                          onClick={() => setRescheduling(booking)}
-                          className="flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs text-blue-400 transition-colors hover:bg-blue-400/10"
-                        >
-                          <RefreshCw size={12} /> Reschedule
-                        </button>
-                        <button
-                          onClick={() => cancelBooking(booking.id)}
-                          disabled={cancelling === booking.id}
-                          className="flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs text-red-400 transition-colors hover:bg-red-400/10 disabled:opacity-50"
-                        >
-                          {cancelling === booking.id ? <Loader2 size={12} className="animate-spin" /> : <Trash2 size={12} />}
-                          Cancel
-                        </button>
-                      </div>
-                    )}
+                    <div className="flex items-center gap-1">
+                      {booking.status === "confirmed" && (
+                        <>
+                          <button
+                            onClick={() => setRescheduling(booking)}
+                            className="flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs text-blue-400 transition-colors hover:bg-blue-400/10"
+                          >
+                            <RefreshCw size={12} /> Reschedule
+                          </button>
+                          <button
+                            onClick={() => cancelBooking(booking.id)}
+                            disabled={cancelling === booking.id}
+                            className="flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs text-red-400 transition-colors hover:bg-red-400/10 disabled:opacity-50"
+                          >
+                            {cancelling === booking.id ? <Loader2 size={12} className="animate-spin" /> : <X size={12} />}
+                            Cancel
+                          </button>
+                        </>
+                      )}
+                      <button
+                        onClick={() => deleteBooking(booking.id)}
+                        disabled={deleting === booking.id}
+                        title="Permanently delete"
+                        className="flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs text-muted-foreground transition-colors hover:bg-red-400/10 hover:text-red-400 disabled:opacity-50"
+                      >
+                        {deleting === booking.id ? <Loader2 size={12} className="animate-spin" /> : <Trash2 size={12} />}
+                        Delete
+                      </button>
+                    </div>
                   </td>
                 </tr>
               ))}
@@ -316,6 +414,16 @@ export default function BookingsPage() {
             setBookings((prev) => prev.map((b) => b.id === updated.id ? updated : b));
             setRescheduling(null);
           }}
+        />
+      )}
+
+      {confirmDialog && (
+        <ConfirmModal
+          title={confirmDialog.title}
+          message={confirmDialog.message}
+          confirmLabel={confirmDialog.confirmLabel}
+          onConfirm={confirmDialog.onConfirm}
+          onClose={() => setConfirmDialog(null)}
         />
       )}
     </div>

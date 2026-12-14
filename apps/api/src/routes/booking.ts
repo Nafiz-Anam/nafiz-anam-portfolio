@@ -357,6 +357,30 @@ bookingRouter.delete("/:id", requireAuth, async (req, res) => {
   res.json({ ok: true });
 });
 
+/** DELETE /booking/:id/hard — admin: permanently remove booking record from DB */
+bookingRouter.delete("/:id/hard", requireAuth, async (req, res) => {
+  const { id } = req.params;
+  const booking = await prisma.booking.findUnique({ where: { id } });
+  if (!booking) {
+    res.status(404).json({ error: { message: "Booking not found" } });
+    return;
+  }
+
+  if (booking.googleEventId && booking.status !== "cancelled") {
+    const refreshToken = await getStoredRefreshToken();
+    if (refreshToken) {
+      try {
+        await deleteCalendarEvent(refreshToken, booking.googleEventId);
+      } catch (err) {
+        console.error("[Booking] deleteCalendarEvent failed on hard delete", err);
+      }
+    }
+  }
+
+  await prisma.booking.delete({ where: { id } });
+  res.json({ ok: true });
+});
+
 async function sendConfirmationEmail(params: {
   name: string;
   email: string;
