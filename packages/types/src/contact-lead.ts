@@ -9,7 +9,7 @@ export const contactLeadSchema = z.object({
   category: z.string().nullable().optional(),
   budget: z.string().nullable().optional(),
   timeline: z.string().nullable().optional(),
-  message: z.string().min(1),
+  message: z.string().default(""),
   status: z.enum(["new", "read", "replied", "archived"]).default("new"),
   createdAt: z.coerce.date(),
   updatedAt: z.coerce.date(),
