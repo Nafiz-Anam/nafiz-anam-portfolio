@@ -58,10 +58,6 @@ export async function getFreeBusy(
   }));
 }
 
-function stableEventId(bookingId: string): string {
-  return bookingId.replace(/-/g, "").toLowerCase().slice(0, 64);
-}
-
 export async function createCalendarEvent(
   refreshToken: string,
   params: {
@@ -81,7 +77,6 @@ export async function createCalendarEvent(
     sendUpdates: "all",
     conferenceDataVersion: 1,
     requestBody: {
-      id: stableEventId(params.bookingId),
       summary: `Discovery Call — ${params.name}`,
       description: params.email
         ? `Booked via nafizanam.com\nClient: ${params.name}\nEmail: ${params.email}`
@@ -102,7 +97,7 @@ export async function createCalendarEvent(
       },
       conferenceData: {
         createRequest: {
-          requestId: params.bookingId,
+          requestId: params.bookingId.replace(/[^a-zA-Z0-9]/g, "").slice(0, 32),
           conferenceSolutionKey: { type: "hangoutsMeet" },
         },
       },
@@ -112,7 +107,7 @@ export async function createCalendarEvent(
   const meetLink = data.conferenceData?.entryPoints?.find(
     (e) => e.entryPointType === "video"
   )?.uri ?? undefined;
-  return { eventId: data.id ?? stableEventId(params.bookingId), meetLink };
+  return { eventId: data.id ?? params.bookingId, meetLink };
 }
 
 export async function deleteCalendarEvent(refreshToken: string, eventId: string): Promise<void> {
