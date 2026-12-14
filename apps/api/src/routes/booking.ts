@@ -291,7 +291,7 @@ bookingRouter.patch("/:id/reschedule", requireAuth, async (req, res) => {
     try {
       const { deleteCalendarEvent: del, createCalendarEvent: create } = await import("../lib/googleCalendar");
       await del(refreshToken, booking.googleEventId);
-      const newEventId = await create(refreshToken, {
+      const { eventId: newEventId } = await create(refreshToken, {
         bookingId: booking.id,
         name: booking.name,
         email: booking.email,
