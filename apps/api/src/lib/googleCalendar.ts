@@ -79,6 +79,7 @@ export async function createCalendarEvent(
   const { data } = await cal.events.insert({
     calendarId: "primary",
     sendUpdates: "all",
+    conferenceDataVersion: 1,
     requestBody: {
       id: stableEventId(params.bookingId),
       summary: `Discovery Call — ${params.name}`,
@@ -99,7 +100,12 @@ export async function createCalendarEvent(
           { method: "email", minutes: 60 * 24 },
         ],
       },
-      conferenceData: undefined,
+      conferenceData: {
+        createRequest: {
+          requestId: params.bookingId,
+          conferenceSolutionKey: { type: "hangoutsMeet" },
+        },
+      },
       extendedProperties: { private: { source: "nafizanam-portfolio", bookingId: params.bookingId } },
     },
   });

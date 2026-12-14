@@ -434,6 +434,18 @@ async function notifyOwnerNewBooking(params: {
       `Duration: ${params.durationMins} min`,
       params.message ? `\nMessage:\n${params.message}` : "",
     ].join("\n"),
+    html: emailShell(
+      `New booking — ${params.name}`,
+      [
+        detailsCard([
+          ["Name", params.name],
+          ["Email", `<a href="mailto:${params.email}" style="color:#E8623C;">${params.email}</a>`],
+          ["Date & time", `${dateStr} (${params.timezone})`],
+          ["Duration", `${params.durationMins} min`],
+        ]),
+        params.message ? paragraph(`<strong>Message:</strong><br>${params.message}`) : "",
+      ].join(""),
+    ),
   });
 }
 
