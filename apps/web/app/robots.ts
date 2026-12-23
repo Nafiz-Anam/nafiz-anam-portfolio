@@ -18,7 +18,10 @@ const AI_TRAINING_BOTS = ["GPTBot", "ClaudeBot", "anthropic-ai", "CCBot", "Bytes
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
-      { userAgent: "*", allow: "/" },
+      // /*.md URLs are markdown twins for AI agents — not for search indexing.
+      // Disallow them for Googlebot to avoid crawl budget waste and GSC noise.
+      { userAgent: "*", allow: "/", disallow: "/*.md" },
+      // AI retrieval bots are the intended consumers of the .md endpoints.
       { userAgent: AI_RETRIEVAL_BOTS, allow: "/" },
       { userAgent: AI_TRAINING_BOTS, disallow: "/" },
     ],
