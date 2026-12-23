@@ -28,18 +28,17 @@ function getPageParam(searchParams: { page?: string }): number {
 
 export function generateMetadata({ searchParams }: PageProps): Metadata {
   const page = getPageParam(searchParams);
-  const canonical = page > 1 ? `/case-studies?page=${page}` : "/case-studies";
 
   return {
     title: { absolute: TITLE },
     description: DESCRIPTION,
-    alternates: { canonical, types: { "text/markdown": "/case-studies.md" } },
-    robots: { index: true, follow: true },
+    alternates: { canonical: "/case-studies", types: { "text/markdown": "/case-studies.md" } },
+    robots: page > 1 ? { index: false, follow: true } : { index: true, follow: true },
     openGraph: {
       type: "website",
       title: "Case Studies | Nafiz Anam",
       description: DESCRIPTION,
-      url: canonical,
+      url: "/case-studies",
     },
     twitter: {
       card: "summary_large_image",

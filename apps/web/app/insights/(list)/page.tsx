@@ -13,23 +13,30 @@ const TITLE = "Engineering Insights & Technical Notes | Nafiz Anam";
 const DESCRIPTION =
   "Practical lessons on software architecture, engineering leadership, and building technology that businesses can actually depend on.";
 
-export const metadata: Metadata = {
-  title: { absolute: TITLE },
-  description: DESCRIPTION,
-  alternates: { canonical: "/insights", types: { "text/markdown": "/insights.md" } },
-  robots: { index: true, follow: true },
-  openGraph: {
-    type: "website",
-    title: "Insights | Nafiz Anam",
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: { page?: string };
+}): Promise<Metadata> {
+  const page = Math.max(1, Number(searchParams.page) || 1);
+  return {
+    title: { absolute: TITLE },
     description: DESCRIPTION,
-    url: "/insights",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Insights | Nafiz Anam",
-    description: DESCRIPTION,
-  },
-};
+    alternates: { canonical: "/insights", types: { "text/markdown": "/insights.md" } },
+    robots: page > 1 ? { index: false, follow: true } : { index: true, follow: true },
+    openGraph: {
+      type: "website",
+      title: "Insights | Nafiz Anam",
+      description: DESCRIPTION,
+      url: "/insights",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: "Insights | Nafiz Anam",
+      description: DESCRIPTION,
+    },
+  };
+}
 
 const PAGE_SIZE = 9;
 

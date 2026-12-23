@@ -130,6 +130,7 @@ export const defaultFooter: FooterContent = {
     { label: "GitHub", href: "https://github.com/Nafiz-Anam" },
   ],
   pages: [
+    { label: "Services", href: "/services" },
     { label: "Case Studies", href: "/case-studies" },
     { label: "How I Work", href: "/how-i-work" },
     { label: "Insights", href: "/insights" },

@@ -3,6 +3,7 @@ import { Nav } from "@/components/sections/Nav";
 import { Footer } from "@/components/sections/Footer";
 import { ServicePageTemplate } from "@/components/templates/ServicePageTemplate";
 import { RelatedCaseStudies } from "@/components/sections/RelatedCaseStudies";
+import { RelatedServices } from "@/components/sections/RelatedServices";
 import { getServicePageData, getAllServiceSlugs } from "@/lib/services";
 
 interface Props {
@@ -86,6 +87,7 @@ export default async function ServicePage({ params }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
       <Nav />
       <ServicePageTemplate data={service} />
+      <RelatedServices currentSlug={service.slug} />
       <RelatedCaseStudies />
       <Footer />
     </main>
