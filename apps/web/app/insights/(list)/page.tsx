@@ -1,3 +1,4 @@
+import { redirect } from "next/navigation";
 import type { Metadata } from "next";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://nafizanam.com";
@@ -47,6 +48,10 @@ export default async function InsightsPage({
 }) {
   const page = Math.max(1, Number(searchParams.page) || 1);
   const { posts, categories, total, totalPages } = await fetchBlogList({ page, limit: PAGE_SIZE });
+
+  if (page > 1 && totalPages > 0 && page > totalPages) {
+    redirect("/insights");
+  }
 
   const avgReadTime =
     posts.length > 0

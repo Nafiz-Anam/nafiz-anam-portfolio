@@ -1,3 +1,4 @@
+import { redirect } from "next/navigation";
 import type { Metadata } from "next";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://nafizanam.com";
@@ -51,6 +52,10 @@ export function generateMetadata({ searchParams }: PageProps): Metadata {
 export default async function CaseStudiesPage({ searchParams }: PageProps) {
   const page = getPageParam(searchParams);
   const { projects, industries, totalPages } = await fetchProjectList({ page, limit: PAGE_SIZE });
+
+  if (page > 1 && totalPages > 0 && page > totalPages) {
+    redirect("/case-studies");
+  }
 
   const caseStudiesSchema = {
     "@context": "https://schema.org",
