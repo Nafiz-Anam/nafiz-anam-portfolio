@@ -43,7 +43,7 @@ export async function Footer() {
   const data = await getFooterData();
 
   return (
-    <footer className="dark bg-texture-lines bg-surface px-6 pb-0 pt-36 lg:px-16">
+    <footer className="bg-texture-lines bg-surface px-6 pb-0 pt-36 lg:px-16">
       <div className="mx-auto max-w-[1800px] overflow-hidden rounded-[5px] bg-background p-10 pb-24 text-panel-foreground sm:p-16 sm:pb-32">
         <div className="grid grid-cols-1 gap-14 lg:grid-cols-[1fr_auto]">
           <div className="flex flex-col justify-between gap-10">

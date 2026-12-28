@@ -523,7 +523,7 @@ function ProjectInquiryForm() {
                       stroke="currentColor"
                       strokeWidth="2.5"
                       strokeLinecap="round"
-                      style={{ color: "hsl(var(--accent))" }}
+                      style={{ color: "hsl(var(--accent-text))" }}
                     >
                       <polyline points="20 6 9 17 4 12" />
                     </svg>
@@ -1376,7 +1376,7 @@ export function ContactPageTemplate({
   config?: Record<string, string>;
 }) {
   return (
-    <div className="dark bg-background text-foreground">
+    <div className="bg-background text-foreground">
       <div className="bg-texture-lines">
         <ContactHero />
       </div>

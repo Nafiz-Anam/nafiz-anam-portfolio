@@ -102,7 +102,7 @@ function StepRow({
             {detail.split(" · ").map((item) => (
               <span
                 key={item}
-                className="rounded-full border px-3 py-1.5 text-[10px] font-medium leading-none transition-all duration-[250ms]"
+                className="rounded-full border px-3 py-1.5 text-[10px] font-medium leading-none text-panel-foreground/55 transition-all duration-[250ms]"
                 style={{
                   backgroundColor: hovered
                     ? "hsl(var(--panel-foreground) / 0.07)"
@@ -110,7 +110,6 @@ function StepRow({
                   borderColor: hovered
                     ? "hsl(var(--panel-foreground) / 0.20)"
                     : "hsl(var(--panel-foreground) / 0.10)",
-                  color: "hsl(var(--panel-foreground) / 0.55)",
                 }}
               >
                 {item}
@@ -130,7 +129,7 @@ function StepRow({
 
 export function ProjectApproach() {
   return (
-    <section className="dark bg-texture-lines bg-background px-6 py-28 text-foreground lg:px-16">
+    <section className="bg-texture-lines bg-background px-6 py-28 text-foreground lg:px-16">
       <div className="mx-auto max-w-[1800px]">
 
         <m.div

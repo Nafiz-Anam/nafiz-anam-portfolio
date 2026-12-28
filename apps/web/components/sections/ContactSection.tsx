@@ -121,7 +121,7 @@ export function ContactSection() {
   }
 
   return (
-    <section id="contact" className="dark bg-texture-lines bg-background px-6 py-32 text-foreground lg:px-16">
+    <section id="contact" className="bg-texture-lines bg-background px-6 py-32 text-foreground lg:px-16">
       <div className="mx-auto max-w-[1800px]">
         <Reveal className="flex flex-col items-center gap-5 text-center">
           <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-accent">

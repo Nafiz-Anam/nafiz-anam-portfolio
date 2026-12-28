@@ -3,26 +3,32 @@
 @tailwind utilities;
 
 /*
- * Color tokens sampled directly from ref.webp (pixel-picked, see .claude/CLAUDE.md).
- * Each line notes the sampled hex so these can be re-tuned later without re-sampling.
+ * Dark is the original brand palette. Light is derived from it: the warm cream used
+ * for dark-mode text becomes the page, the navy page colour becomes the text.
  */
 :root {
-  --background: 240 20% 97%;   /* light bg — cool off-white tinted with navy hue */
-  --foreground: 240 35% 8%;    /* #0E0E1D navy, body text on light bg */
-  --surface: 240 15% 93%;      /* slightly deeper cool surface */
-  --muted: 240 8% 42%;         /* cool slate muted text */
-  --border: 240 10% 87%;       /* cool light border */
-  --accent: 9 100% 62%;        /* coral #FF5A3C — pops on cool bg */
+  --background: 27 41% 96%;     /* #F9F4F1 warm cream */
+  --foreground: 240 35% 8%;     /* #0E0E1D navy */
+  --surface: 27 30% 92%;        /* #F1EAE4 */
+  --muted: 240 10% 38%;         /* #57576B */
+  --border: 27 20% 84%;         /* #DED5CE */
+  --accent: 13 79% 57%;         /* coral #E8623C: fills, borders, icons */
+  --accent-text: 13 75% 40%;    /* #B33B19: coral text that passes AA on cream */
   --accent-foreground: 240 35% 8%; /* navy, not white — white-on-coral fails WCAG AA contrast (~3.6:1) */
   --primary: 240 35% 8%;
-  --primary-foreground: 240 20% 97%;
-  --panel: 240 35% 8%;          /* inverted card — navy #0E0E1D */
-  --panel-foreground: 240 20% 96%; /* cool off-white #F4F4F8 */
-  --panel-muted: 240 15% 68%;
-  --panel-tint-bg: 240 35% 8%;  /* full-bleed section base — stays #0E0E1D in both themes, unlike --panel */
-  --warm-tile: 30 43% 96%;     /* warm cream stat tile #F9F3EF */
+  --primary-foreground: 27 41% 96%;
+  --panel: 27 30% 92%;          /* cream band/card, one step below the page */
+  --panel-foreground: 240 35% 8%;
+  --panel-muted: 240 10% 38%;
+  --panel-tint-bg: 27 30% 92%;  /* full-bleed tinted section base */
+  --warm-tile: 27 40% 89%;      /* #EEE2D8 stat tile */
+  /* Faded text, see packages/config/tailwind.preset.js. 0.35 becomes 0.64. */
+  --fade-scale: 2;
+  --fade-floor: 0.45;
+  --fade-slope: 0.55;
 }
 
+/* Dark palette */
 .dark {
   --background: 240 35% 8%;   /* #0E0E1D dark navy */
   --foreground: 27 41% 95%;   /* spec text-on-dark #F7F1EC */
@@ -30,12 +36,38 @@
   --muted: 240 10% 60%;
   --border: 240 15% 20%;
   --accent: 13 79% 57%;       /* spec coral #E8623C */
+  --accent-text: 13 79% 57%;
   --accent-foreground: 240 35% 8%; /* navy, not white — white-on-coral fails WCAG AA contrast (~3.6:1) */
   --primary: 27 41% 95%;
   --primary-foreground: 240 35% 8%;
   --panel: 240 22% 18%;        /* elevated dark navy card — one step above --surface, no light inversion */
   --panel-foreground: 240 20% 95%; /* cool off-white text on dark panel */
   --panel-muted: 240 12% 65%;
+  --panel-tint-bg: 240 35% 8%;
+  --fade-scale: 1;
+  --fade-floor: 0;
+  --fade-slope: 1;
+  color-scheme: dark;
+}
+
+.dark {
+  --warm-tile: 30 43% 96%;
+}
+
+@layer base {
+  /* Text colour is inherited from body, so a dark scope has to restate it. */
+  .dark {
+    color: hsl(var(--foreground));
+  }
+}
+
+/* Form fields need a 3:1 edge; the faint borders that read on navy disappear on cream.
+   :where() keeps this below focus and error border classes. */
+.light
+  :where(input:not([type="hidden"]), textarea, select, button[aria-haspopup="listbox"]):where(
+    :not(:focus):not([class*="border-red"])
+  ) {
+  border-color: hsl(var(--foreground) / 0.5);
 }
 
 body {

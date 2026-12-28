@@ -2,7 +2,7 @@ export default function Loading() {
   return (
     <div className="min-h-screen animate-pulse bg-background">
       {/* nav */}
-      <div className="dark bg-background px-6 py-5 lg:px-16">
+      <div className="bg-background px-6 py-5 lg:px-16">
         <div className="mx-auto flex max-w-[1800px] items-center justify-between">
           <div className="h-4 w-28 rounded bg-foreground/10" />
           <div className="flex gap-6">
@@ -14,7 +14,7 @@ export default function Loading() {
       </div>
 
       {/* hero */}
-      <div className="dark bg-background px-6 py-24 lg:px-16">
+      <div className="bg-background px-6 py-24 lg:px-16">
         <div className="mx-auto max-w-[1800px] space-y-6">
           <div className="h-3 w-24 rounded bg-accent/20" />
           <div className="h-12 w-1/2 rounded bg-foreground/10" />
@@ -23,7 +23,7 @@ export default function Loading() {
       </div>
 
       {/* filter bar */}
-      <div className="dark bg-background px-6 pb-6 lg:px-16">
+      <div className="bg-background px-6 pb-6 lg:px-16">
         <div className="mx-auto max-w-[1800px] flex gap-2">
           {[1, 2, 3, 4].map((i) => (
             <div key={i} className="h-8 w-24 rounded-full bg-foreground/10" />
@@ -32,7 +32,7 @@ export default function Loading() {
       </div>
 
       {/* articles grid */}
-      <div className="dark bg-background px-6 pb-28 lg:px-16">
+      <div className="bg-background px-6 pb-28 lg:px-16">
         <div className="mx-auto max-w-[1800px]">
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {[1, 2, 3, 4, 5, 6].map((i) => (

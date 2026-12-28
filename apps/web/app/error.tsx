@@ -14,7 +14,7 @@ export default function Error({
   }, [error]);
 
   return (
-    <div className="dark bg-texture-lines flex min-h-screen flex-col items-center justify-center gap-10 bg-background px-6 text-center text-foreground">
+    <div className="bg-texture-lines flex min-h-screen flex-col items-center justify-center gap-10 bg-background px-6 text-center text-foreground">
       <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-accent">Something Went Wrong</p>
       <h1
         className="font-bold leading-[0.95] tracking-tight"

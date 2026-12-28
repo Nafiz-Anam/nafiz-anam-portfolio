@@ -111,7 +111,7 @@ export async function StatsBand() {
   });
 
   return (
-    <section id="about" className="dark bg-panel bg-texture-lines-panel text-panel-foreground">
+    <section id="about" className="bg-panel bg-texture-lines-panel text-panel-foreground">
       <div className="mx-auto max-w-[1800px] px-6 py-16 lg:px-16">
         <Reveal className="grid grid-cols-1 gap-8 lg:grid-cols-[320px_1fr]">
           <ImagePlaceholder

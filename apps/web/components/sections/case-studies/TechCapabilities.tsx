@@ -180,7 +180,7 @@ export function TechCapabilities() {
           </p>
           <h2 className="max-w-[640px] text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl">
             The Right Tool for{" "}
-            <span className="font-serif italic" style={{ color: "hsl(var(--accent))" }}>
+            <span className="font-serif italic" style={{ color: "hsl(var(--accent-text))" }}>
               Every Problem.
             </span>
           </h2>

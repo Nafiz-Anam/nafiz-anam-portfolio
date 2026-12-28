@@ -2,7 +2,7 @@ export default function Loading() {
   return (
     <div className="min-h-screen animate-pulse bg-background text-foreground">
       {/* nav */}
-      <div className="dark bg-texture-lines bg-background px-6 py-5 lg:px-16">
+      <div className="bg-texture-lines bg-background px-6 py-5 lg:px-16">
         <div className="mx-auto flex max-w-[1800px] items-center justify-between">
           <div className="h-4 w-28 rounded bg-foreground/10" />
           <div className="flex gap-6">

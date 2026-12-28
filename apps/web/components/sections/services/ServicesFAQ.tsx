@@ -34,7 +34,7 @@ export function ServicesFAQ() {
   return (
     <section
       id="faq"
-      className="dark bg-texture-lines-inset bg-surface px-6 py-28 text-foreground lg:px-16"
+      className="bg-texture-lines-inset bg-surface px-6 py-28 text-foreground lg:px-16"
     >
       <div className="mx-auto max-w-[1800px]">
         <m.div

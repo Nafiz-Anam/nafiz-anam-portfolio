@@ -71,7 +71,7 @@ export function CommunicationSection() {
           </p>
           <h2 className="max-w-[640px] text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl">
             No Black Boxes,{" "}
-            <span className="font-serif italic" style={{ color: "hsl(var(--accent))" }}>
+            <span className="font-serif italic" style={{ color: "hsl(var(--accent-text))" }}>
               No Surprises
             </span>
           </h2>

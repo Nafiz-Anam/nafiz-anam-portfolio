@@ -127,18 +127,18 @@ export default async function CaseStudiesPage({ searchParams }: PageProps) {
     <main className="min-h-screen bg-background text-foreground">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(caseStudiesSchema) }} />
       <Nav />
-      <div className="dark bg-texture-lines bg-background text-foreground">
+      <div className="bg-texture-lines bg-background text-foreground">
         <CaseStudiesHero />
       </div>
-      <div className="dark">
+      <div>
         <CaseStudiesGrid projects={projects} industries={industries} page={page} totalPages={totalPages} />
       </div>
-      <div className="dark">
+      <div>
         <IndustriesServed />
       </div>
       <HowItWorkLinkOut />
       <CaseStudiesFAQ />
-      <div className="dark">
+      <div>
         <CaseStudiesCTA />
       </div>
       <Footer />

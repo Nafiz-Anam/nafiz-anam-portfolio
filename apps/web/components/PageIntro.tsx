@@ -33,7 +33,7 @@ export function PageIntro() {
   return (
     <div
       ref={overlayRef}
-      className="fixed inset-0 z-[9999] flex items-center justify-center bg-[#0E0E1D]"
+      className="fixed inset-0 z-[9999] flex items-center justify-center bg-background"
     >
       {/* Name */}
       <m.div
@@ -42,7 +42,7 @@ export function PageIntro() {
         transition={{ duration: 0.2 }}
       >
         <m.p
-          className="font-sans text-4xl font-bold text-white sm:text-6xl"
+          className="font-sans text-4xl font-bold text-foreground sm:text-6xl"
           initial={{ y: "110%" }}
           animate={{ y: "0%" }}
           transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}

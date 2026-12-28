@@ -6,7 +6,7 @@ export function AboutCTA() {
   return (
     <section
       id="contact-cta"
-      className="dark bg-texture-lines bg-background px-6 py-36 text-foreground lg:px-16"
+      className="bg-texture-lines bg-background px-6 py-36 text-foreground lg:px-16"
     >
       <div className="mx-auto max-w-[1800px]">
         <Reveal className="flex flex-col items-center gap-8 text-center">

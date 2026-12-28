@@ -91,9 +91,9 @@ export function ProjectCard({ project, className, tall }: ProjectCardProps) {
       </m.span>
 
       <div className="relative z-10 bg-background px-4 py-4 sm:absolute sm:inset-x-0 sm:bottom-0 sm:bg-transparent sm:bg-gradient-to-t sm:from-black/95 sm:via-black/80 sm:to-transparent sm:px-5 sm:pb-5 sm:pt-20">
-        <p className="text-[15px] font-bold leading-snug text-white sm:text-sm sm:leading-tight">{project.title}</p>
+        <p className="text-[15px] font-bold leading-snug text-foreground sm:text-sm sm:leading-tight sm:text-white">{project.title}</p>
         {project.excerpt && (
-          <p className="mt-1.5 line-clamp-3 text-[13px] leading-relaxed text-white/80 sm:line-clamp-2 sm:text-xs sm:leading-normal sm:text-white/85">{project.excerpt}</p>
+          <p className="mt-1.5 line-clamp-3 text-[13px] leading-relaxed text-foreground/80 sm:line-clamp-2 sm:text-xs sm:leading-normal sm:text-white/85">{project.excerpt}</p>
         )}
       </div>
     </m.a>

@@ -75,11 +75,11 @@ export function HowWeWork() {
           {STEPS.map((step) => (
             <div
               key={step.number}
-              className="dark flex flex-col gap-5 rounded-[5px] border border-panel-foreground/[0.08] bg-background p-10"
+              className="flex flex-col gap-5 rounded-[5px] border border-panel-foreground/[0.08] bg-background p-10"
             >
               <p
                 className="font-mono text-[42px] font-bold leading-none"
-                style={{ color: "hsl(var(--accent) / 0.35)" }}
+                style={{ color: "hsl(var(--accent-text) / 0.35)" }}
               >
                 {step.number}
               </p>

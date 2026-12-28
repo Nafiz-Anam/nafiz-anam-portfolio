@@ -35,7 +35,7 @@ export function IndustriesServed() {
             </p>
             <h2 className="text-3xl font-bold leading-[1.1] tracking-tight sm:text-4xl">
               Deep domain knowledge across{" "}
-              <span className="font-serif italic" style={{ color: "hsl(var(--accent))" }}>
+              <span className="font-serif italic" style={{ color: "hsl(var(--accent-text))" }}>
                 every sector.
               </span>
             </h2>

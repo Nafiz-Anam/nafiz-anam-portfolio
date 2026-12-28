@@ -141,7 +141,7 @@ export function CaseStudiesGrid({
   return (
     <section
       id="all-case-studies"
-      className="dark bg-texture-lines bg-background px-6 py-28 text-foreground lg:px-16"
+      className="bg-texture-lines bg-background px-6 py-28 text-foreground lg:px-16"
     >
       <div className="mx-auto max-w-[1800px]">
         <m.div

@@ -730,7 +730,7 @@ function FeatureRow({
               stroke="currentColor"
               strokeWidth="2.5"
               strokeLinecap="round"
-              style={{ color: "hsl(var(--accent))" }}
+              style={{ color: "hsl(var(--accent-text))" }}
             >
               <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
               <polyline points="16 7 22 7 22 13" />
@@ -796,7 +796,7 @@ function MetricCard({ metric, index }: { metric: CaseStudyMetric; index: number 
         className="font-bold leading-none tracking-tight"
         style={{
           fontSize: "clamp(36px, 5vw, 72px)",
-          color: "hsl(var(--accent))",
+          color: "hsl(var(--accent-text))",
         }}
       >
         {metric.value}
@@ -842,7 +842,7 @@ function ResultsImpact({ results }: Pick<CaseStudyData, "results">) {
             <blockquote className="relative rounded-[5px] border border-foreground/[0.10] bg-foreground/[0.04] px-10 py-10 sm:px-14 sm:py-12">
               <span
                 className="absolute left-8 top-4 font-serif text-[72px] leading-none"
-                style={{ color: "hsl(var(--accent) / 0.18)" }}
+                style={{ color: "hsl(var(--accent-text) / 0.18)" }}
                 aria-hidden
               >
                 &ldquo;
@@ -1035,7 +1035,7 @@ export function CaseStudyPageTemplate({
   caseStudy: CaseStudyData;
 }) {
   return (
-    <div className="dark bg-background text-foreground">
+    <div className="bg-background text-foreground">
       {/* Hero */}
       <CaseStudyHero
         industry={caseStudy.industry}

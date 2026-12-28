@@ -223,7 +223,7 @@ function BlockPullquote({ text }: { text: string }) {
     <div className="flex flex-col items-center gap-5 py-4 text-center">
       <span
         className="font-serif text-[64px] leading-none"
-        style={{ color: "hsl(var(--accent) / 0.25)" }}
+        style={{ color: "hsl(var(--accent-text) / 0.25)" }}
         aria-hidden
       >
         &ldquo;
@@ -624,7 +624,7 @@ function KeyTakeaways({ takeaways }: { takeaways: string[] }) {
                   stroke="currentColor"
                   strokeWidth="2.5"
                   strokeLinecap="round"
-                  style={{ color: "hsl(var(--accent))" }}
+                  style={{ color: "hsl(var(--accent-text))" }}
                 >
                   <polyline points="20 6 9 17 4 12" />
                 </svg>
@@ -717,7 +717,7 @@ function RelatedArticles({ articles }: { articles: RelatedArticle[] }) {
 ═══════════════════════════════════════════════════════════ */
 function ArticleCTA({ articleSlug }: { articleSlug: string }) {
   return (
-    <section className="dark bg-background px-6 py-28 text-foreground lg:px-16">
+    <section className="bg-background px-6 py-28 text-foreground lg:px-16">
       <div className="mx-auto max-w-[1800px]">
         <Reveal className="flex flex-col items-center gap-8 text-center">
           <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-accent">
@@ -764,7 +764,7 @@ export function ArticlePageTemplate({ article }: { article: ArticleData }) {
   useArticleScrollDepth(article.slug);
   return (
     <>
-      <div className="dark bg-background text-foreground">
+      <div className="bg-background text-foreground">
         <ArticleHero
           category={article.category}
           title={article.title}

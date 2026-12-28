@@ -23,7 +23,7 @@ const RANGES = [
 
 export function TimelineSection() {
   return (
-    <section className="dark bg-texture-lines bg-background px-6 py-28 text-foreground lg:px-16">
+    <section className="bg-texture-lines bg-background px-6 py-28 text-foreground lg:px-16">
       <div className="mx-auto max-w-[1800px]">
         <m.div
           initial={{ opacity: 0, y: 18 }}

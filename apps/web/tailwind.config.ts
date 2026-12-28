@@ -21,7 +21,7 @@ const config: Config = {
             "--tw-prose-body": "hsl(var(--foreground) / 0.72)",
             "--tw-prose-headings": "hsl(var(--foreground))",
             "--tw-prose-bold": "hsl(var(--foreground))",
-            "--tw-prose-links": "hsl(var(--accent))",
+            "--tw-prose-links": "hsl(var(--accent-text))",
             "--tw-prose-bullets": "hsl(var(--accent))",
             maxWidth: "none",
             h2: {

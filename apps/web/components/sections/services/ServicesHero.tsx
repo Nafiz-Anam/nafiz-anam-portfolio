@@ -6,7 +6,7 @@ import { BookingButton } from "@/components/sections/BookingButton";
 
 export function ServicesHero() {
   return (
-    <section className="dark bg-texture-lines bg-background text-foreground">
+    <section className="bg-texture-lines bg-background text-foreground">
       <div className="mx-auto max-w-[1800px] px-6 pb-28 pt-20 lg:px-16 lg:pb-36 lg:pt-28">
         <m.p
           initial={{ opacity: 0, y: 12 }}

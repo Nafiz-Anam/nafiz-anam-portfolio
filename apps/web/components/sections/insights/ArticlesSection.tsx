@@ -21,7 +21,7 @@ export function ArticleCard({ post }: { post: BlogListItem }) {
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: 8 }}
       transition={{ duration: 0.3, ease: "easeOut" }}
-      className="dark group flex flex-col rounded-[5px] border border-panel-foreground/[0.08] bg-background transition-colors duration-200 hover:border-accent/60"
+      className="group flex flex-col rounded-[5px] border border-panel-foreground/[0.08] bg-background transition-colors duration-200 hover:border-accent/60"
     >
       <Link prefetch={false} href={`/insights/${post.slug}`} className="block overflow-hidden rounded-t-[5px]">
         {post.coverImageUrl ? (
@@ -108,7 +108,7 @@ export function ArticlesSection({
   return (
     <section
       id="insights"
-      className="dark bg-surface bg-texture-lines px-6 py-28 text-panel-foreground lg:px-16"
+      className="bg-surface bg-texture-lines px-6 py-28 text-panel-foreground lg:px-16"
     >
       <div className="mx-auto max-w-[1800px]">
         <m.div
@@ -163,7 +163,7 @@ export function ArticlesSection({
             placeholder="Search articles…"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="dark w-full rounded-[5px] border border-panel-foreground/10 bg-background/50 px-4 py-2.5 text-sm text-panel-foreground placeholder:text-panel-foreground/30 focus:outline-none focus:ring-1 focus:ring-accent sm:w-64"
+            className="w-full rounded-[5px] border border-panel-foreground/10 bg-background/50 px-4 py-2.5 text-sm text-panel-foreground placeholder:text-panel-foreground/30 focus:outline-none focus:ring-1 focus:ring-accent sm:w-64"
           />
         </m.div>
 

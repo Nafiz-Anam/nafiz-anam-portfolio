@@ -156,7 +156,7 @@ export default async function HomePage() {
     <main className="min-h-screen bg-background text-foreground">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(homeSchema) }} />
       <Nav />
-      <div className="dark bg-texture-lines bg-background text-foreground">
+      <div className="bg-texture-lines bg-background text-foreground">
         <Hero availability={config.availability_status ?? null} data={heroData} />
         <AuthoritySnapshot />
       </div>

@@ -27,7 +27,7 @@ export function FAQSection({ faqs: data }: { faqs?: typeof FAQS }) {
   return (
     <section
       id="faq"
-      className="dark bg-surface bg-texture-lines-panel px-6 py-28 text-panel-foreground lg:px-16"
+      className="bg-surface bg-texture-lines-panel px-6 py-28 text-panel-foreground lg:px-16"
     >
       <div className="mx-auto max-w-[1800px]">
         <m.div

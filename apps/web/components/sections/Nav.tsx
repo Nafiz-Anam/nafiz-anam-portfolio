@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { m, AnimatePresence } from "framer-motion";
 import { Button } from "@portfolio/ui";
 import { BookingButton } from "./BookingButton";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { defaultNav, type NavContent } from "@/lib/placeholder-content";
 import { trackEvent } from "@/lib/analytics";
 import { stopLenis, startLenis } from "@/lib/lenis";
@@ -90,13 +91,13 @@ export function Nav({ data = defaultNav }: { data?: NavContent }) {
   return (
     <header
       style={{ position: "sticky", top: 0, zIndex: 40 }}
-      className={`dark transition-[padding] duration-300 ease-out ${scrolled ? "px-3 pt-3 lg:px-6" : "px-0 pt-0"}`}
+      className={`transition-[padding] duration-300 ease-out ${scrolled ? "px-3 pt-3 lg:px-6" : "px-0 pt-0"}`}
     >
       <div
         ref={barRef}
         className={`mx-auto flex items-center justify-between transition-all duration-300 ease-out ${
           scrolled
-            ? "max-w-6xl rounded-[14px] border border-white/10 border-t-white/25 bg-background/60 px-6 py-3.5 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.12),0_8px_30px_-8px_rgba(0,0,0,0.35)] backdrop-blur-xl backdrop-saturate-150 lg:px-10"
+            ? "max-w-6xl rounded-[14px] border border-foreground/10 bg-background/70 dark:border-white/10 dark:border-t-white/25 dark:bg-background/60 px-6 py-3.5 shadow-[0_8px_30px_-12px_rgba(14,14,29,0.18)] dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.12),0_8px_30px_-8px_rgba(0,0,0,0.35)] backdrop-blur-xl backdrop-saturate-150 lg:px-10"
             : "max-w-[1800px] border border-transparent bg-transparent px-6 py-6 lg:px-16"
         }`}
       >
@@ -213,6 +214,7 @@ export function Nav({ data = defaultNav }: { data?: NavContent }) {
         </nav>
 
         <div className="flex items-center gap-3">
+          <ThemeToggle />
           <BookingButton location="nav" className="hidden rounded-[5px] bg-accent px-5 py-2 text-xs font-bold uppercase tracking-wide text-accent-foreground transition-opacity hover:opacity-90 sm:inline-flex">
             Book a free call
           </BookingButton>
@@ -255,7 +257,7 @@ export function Nav({ data = defaultNav }: { data?: NavContent }) {
                   className="fixed inset-x-0 z-[95] overflow-y-auto px-6 pb-6 md:hidden"
                   style={{ top: barBottom, maxHeight: `calc(100vh - ${barBottom}px)` }}
                 >
-                  <nav className="mx-auto mt-3 flex max-w-6xl flex-col gap-1 rounded-[14px] border border-white/10 bg-background/95 p-4 text-sm text-muted shadow-xl backdrop-blur-xl">
+                  <nav className="mx-auto mt-3 flex max-w-6xl flex-col gap-1 rounded-[14px] border border-foreground/10 bg-background/95 p-4 text-sm text-muted shadow-xl backdrop-blur-xl">
                     {data.links.filter((l) => l.href.startsWith("/")).map((link) =>
                       link.label === "Services" ? (
                         <div key={link.href} className="flex flex-col">

@@ -119,7 +119,7 @@ export default async function CaseStudyPage({ params }: Props) {
       )}
       <Nav />
 
-      <article className="dark bg-texture-lines bg-background text-foreground">
+      <article className="bg-texture-lines bg-background text-foreground">
         {/* Hero */}
         <div className="px-6 pb-12 pt-14 lg:px-16">
           <div className="mx-auto max-w-[1100px]">
@@ -146,7 +146,7 @@ export default async function CaseStudyPage({ params }: Props) {
             <h1 className="mt-6 text-[2.25rem] font-bold leading-[1.2] tracking-tight sm:text-[3rem]">
               {project.title}
             </h1>
-            <p className="mt-4 w-full text-lg leading-relaxed text-white">{project.excerpt}</p>
+            <p className="mt-4 w-full text-lg leading-relaxed text-foreground">{project.excerpt}</p>
 
             {project.tags.length > 0 && (
               <p className="mt-6 text-sm text-foreground/50">
@@ -183,7 +183,7 @@ export default async function CaseStudyPage({ params }: Props) {
               {project.role && (
                 <div>
                   <p className="text-[9px] font-bold uppercase tracking-[0.16em] text-foreground/50">My Role</p>
-                  <p className="mt-1 text-sm font-medium text-white">{project.role}</p>
+                  <p className="mt-1 text-sm font-medium text-foreground">{project.role}</p>
                 </div>
               )}
               {project.outcome && (

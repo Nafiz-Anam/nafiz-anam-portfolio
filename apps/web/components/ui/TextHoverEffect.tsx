@@ -13,8 +13,8 @@ export function TextHoverEffect({
       height="100%"
       viewBox="0 0 500 100"
       xmlns="http://www.w3.org/2000/svg"
-      className="select-none cursor-default"
-      style={{ mixBlendMode: "difference" }}
+      // Difference blending inverts coral to blue on cream, so dark only.
+      className="select-none cursor-default dark:mix-blend-difference"
     >
       <defs>
         <linearGradient id="naTextGradient" gradientUnits="userSpaceOnUse">
@@ -47,7 +47,7 @@ export function TextHoverEffect({
         fontSize="85" fontWeight="700" fontFamily="var(--font-sans, sans-serif)"
         strokeWidth="1"
         fill="transparent"
-        style={{ stroke: "rgba(255,255,255,0.08)" }}
+        style={{ stroke: "hsl(var(--foreground) / calc(0.08 * var(--fade-scale, 1)))" }}
       >
         {text}
       </text>
@@ -58,7 +58,7 @@ export function TextHoverEffect({
         fontSize="85" fontWeight="700" fontFamily="var(--font-sans, sans-serif)"
         strokeWidth="1"
         fill="transparent"
-        style={{ stroke: "rgba(255,255,255,0.15)" }}
+        style={{ stroke: "hsl(var(--foreground) / calc(0.15 * var(--fade-scale, 1)))" }}
         initial={{ strokeDashoffset: 8000, strokeDasharray: 8000 }}
         animate={{ strokeDashoffset: 0, strokeDasharray: 8000 }}
         transition={{ duration: 4, ease: "easeInOut" }}

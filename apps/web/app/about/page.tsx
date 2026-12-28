@@ -95,7 +95,7 @@ export default async function AboutPage() {
     <main className="min-h-screen bg-background text-foreground">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutSchema) }} />
       <Nav />
-      <div className="dark bg-texture-lines bg-background text-foreground">
+      <div className="bg-texture-lines bg-background text-foreground">
         <AboutHero />
       </div>
       <FounderIntro />

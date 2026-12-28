@@ -126,7 +126,7 @@ function HeadingReveal() {
       <span style={{ display: "inline-block", overflow: "hidden", verticalAlign: "bottom", lineHeight: 1.4, paddingRight: "0.15em", marginRight: "-0.15em", paddingBottom: "0.18em", marginBottom: "-0.18em" }}>
         <m.span
           className="font-serif italic"
-          style={{ display: "inline-block", color: "hsl(var(--accent))", letterSpacing: "normal" }}
+          style={{ display: "inline-block", color: "hsl(var(--accent-text))", letterSpacing: "normal" }}
           initial={{ y: "110%", opacity: 0 }}
           animate={inView ? { y: "0%", opacity: 1 } : { y: "110%", opacity: 0 }}
           transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1], delay: 0.19 }}
@@ -165,7 +165,7 @@ function StepCard({ number, title, description, icon, index }: (typeof STEPS)[nu
 
 export function HowWeBuild() {
   return (
-    <section id="process" className="dark border-y border-panel-foreground/10 bg-panel-tint text-panel-foreground">
+    <section id="process" className="border-y border-panel-foreground/10 bg-panel-tint text-panel-foreground">
       <div className="mx-auto max-w-[1800px] px-6 py-24 lg:px-16">
 
         {/* Top: portrait + copy */}

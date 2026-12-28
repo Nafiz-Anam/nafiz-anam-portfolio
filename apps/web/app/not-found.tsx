@@ -21,7 +21,7 @@ export default function NotFound() {
   return (
     <main className="min-h-screen bg-background text-foreground">
       <Nav />
-      <section className="dark bg-texture-lines bg-background text-foreground">
+      <section className="bg-texture-lines bg-background text-foreground">
         <div className="mx-auto flex min-h-[75vh] max-w-[1100px] flex-col items-center justify-center gap-10 px-6 py-28 text-center lg:px-16">
           <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-accent">Error 404</p>
 

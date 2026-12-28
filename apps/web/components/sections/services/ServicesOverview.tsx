@@ -129,7 +129,7 @@ function ServiceCard({
 
   return (
     <m.div
-      className="dark group relative flex flex-col gap-7 rounded-[5px] border bg-background p-10"
+      className="group relative flex flex-col gap-7 rounded-[5px] border bg-background p-10"
       animate={{
         y: hovered ? -3 : 0,
         boxShadow: hovered

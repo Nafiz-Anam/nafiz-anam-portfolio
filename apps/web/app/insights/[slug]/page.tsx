@@ -159,7 +159,7 @@ export default async function InsightDetailPage({ params }: Props) {
   };
 
   return (
-    <main className="dark min-h-screen bg-background text-foreground">
+    <main className="min-h-screen bg-background text-foreground">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
 
       {isPreview && (
@@ -173,7 +173,7 @@ export default async function InsightDetailPage({ params }: Props) {
 
       <article className="relative">
         {/* Hero */}
-        <div className="dark bg-texture-lines bg-background pb-10 pt-14 text-foreground">
+        <div className="bg-texture-lines bg-background pb-10 pt-14 text-foreground">
         <div className="mx-auto max-w-[1600px] px-6 lg:px-20">
           <Link
             href="/insights"
@@ -231,7 +231,7 @@ export default async function InsightDetailPage({ params }: Props) {
         </div>
 
         {/* Content + TOC */}
-        <div className="dark bg-texture-lines bg-background py-20 text-foreground">
+        <div className="bg-texture-lines bg-background py-20 text-foreground">
         <div className="mx-auto max-w-[1600px] px-6 lg:px-20">
           <div className="lg:flex lg:gap-12">
             {/* Article body */}
@@ -298,7 +298,7 @@ export default async function InsightDetailPage({ params }: Props) {
         </div>
 
         {/* Final CTA */}
-        <div className="dark bg-texture-lines bg-background border-t border-panel-foreground/[0.08] px-6 py-20 text-foreground lg:px-20">
+        <div className="bg-texture-lines bg-background border-t border-panel-foreground/[0.08] px-6 py-20 text-foreground lg:px-20">
           <div className="mx-auto flex max-w-[900px] flex-col items-center gap-6 text-center">
             <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-accent">Work Together</p>
             <h2 className="max-w-[560px] text-3xl font-bold leading-[1.15] tracking-tight sm:text-4xl">

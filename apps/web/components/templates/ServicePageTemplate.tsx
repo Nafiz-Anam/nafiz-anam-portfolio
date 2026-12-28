@@ -54,7 +54,7 @@ function HeroSection({
   "tagline" | "headline" | "headlineAccent" | "description" | "ctaLabel" | "slug"
 >) {
   return (
-    <section className="dark bg-texture-lines bg-background text-foreground">
+    <section className="bg-texture-lines bg-background text-foreground">
       <div className="mx-auto max-w-[1800px] px-6 pb-28 pt-20 lg:px-16 lg:pb-36 lg:pt-28">
         <m.p
           initial={{ opacity: 0, y: 12 }}
@@ -190,7 +190,7 @@ function ProblemsSection({ problems }: Pick<ServicePageData, "problems">) {
           </p>
         </Reveal>
 
-        <Reveal delay={0.1} className="dark overflow-hidden rounded-[5px] border border-foreground/[0.08] bg-panel-foreground/[0.03]">
+        <Reveal delay={0.1} className="overflow-hidden rounded-[5px] border border-foreground/[0.08] bg-panel-foreground/[0.03]">
           {problems.map((p, i) => (
             <ProblemRow key={p.title} {...p} isLast={i === problems.length - 1} />
           ))}
@@ -207,7 +207,7 @@ function DeliverablesSection({
   deliverables,
 }: Pick<ServicePageData, "deliverables">) {
   return (
-    <section className="dark bg-texture-lines bg-background px-6 py-28 text-foreground lg:px-16">
+    <section className="bg-texture-lines bg-background px-6 py-28 text-foreground lg:px-16">
       <div className="mx-auto max-w-[1800px]">
         <Reveal className="mb-20 flex flex-col items-center gap-5 text-center">
           <SectionLabel>What You&apos;ll Get</SectionLabel>
@@ -255,7 +255,7 @@ function DeliverablesSection({
 ═══════════════════════════════════════════════════════════ */
 function ProcessSection({ process }: Pick<ServicePageData, "process">) {
   return (
-    <section className="dark overflow-hidden bg-texture-lines-panel bg-surface px-6 py-28 text-panel-foreground lg:px-16">
+    <section className="overflow-hidden bg-texture-lines-panel bg-surface px-6 py-28 text-panel-foreground lg:px-16">
       <div className="mx-auto max-w-[1800px]">
         <Reveal className="mb-20 flex flex-col items-center gap-5 text-center">
           <SectionLabel>My Process</SectionLabel>
@@ -306,7 +306,7 @@ function ProcessSection({ process }: Pick<ServicePageData, "process">) {
 ═══════════════════════════════════════════════════════════ */
 function IdealForSection({ idealFor }: Pick<ServicePageData, "idealFor">) {
   return (
-    <section className="dark bg-texture-lines bg-background px-6 py-28 text-foreground lg:px-16">
+    <section className="bg-texture-lines bg-background px-6 py-28 text-foreground lg:px-16">
       <div className="mx-auto max-w-[1800px]">
         <Reveal className="mb-20 flex flex-col items-center gap-5 text-center">
           <SectionLabel>Ideal For</SectionLabel>
@@ -372,7 +372,7 @@ function TechSection({ technologies }: Pick<ServicePageData, "technologies">) {
 ═══════════════════════════════════════════════════════════ */
 function FAQSection({ faqs }: Pick<ServicePageData, "faqs">) {
   return (
-    <section className="dark bg-texture-lines bg-background px-6 py-28 text-foreground lg:px-16">
+    <section className="bg-texture-lines bg-background px-6 py-28 text-foreground lg:px-16">
       <div className="mx-auto max-w-[1800px]">
         <Reveal className="mb-20 flex flex-col items-center gap-5 text-center">
           <SectionLabel>FAQ</SectionLabel>
@@ -402,7 +402,7 @@ function CTASection({
   slug,
 }: Pick<ServicePageData, "ctaEyebrow" | "ctaHeadline" | "ctaHeadlineAccent" | "ctaDescription" | "ctaLabel" | "slug">) {
   return (
-    <section className="dark overflow-hidden bg-texture-lines-panel bg-surface px-6 py-36 text-panel-foreground lg:px-16">
+    <section className="overflow-hidden bg-texture-lines-panel bg-surface px-6 py-36 text-panel-foreground lg:px-16">
       <div className="mx-auto max-w-[1800px]">
         <Reveal className="flex flex-col items-center gap-8 text-center">
           <SectionLabel>{ctaEyebrow}</SectionLabel>

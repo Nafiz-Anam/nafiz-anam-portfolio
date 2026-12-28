@@ -52,7 +52,7 @@ export function CareerTimeline({ milestones: data }: { milestones?: typeof MILES
   return (
     <section
       id="career"
-      className="dark bg-texture-lines bg-surface px-6 py-28 text-foreground lg:px-16"
+      className="bg-texture-lines bg-surface px-6 py-28 text-foreground lg:px-16"
     >
       <div className="mx-auto max-w-[1800px]">
         <m.div

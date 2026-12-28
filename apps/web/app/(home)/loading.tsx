@@ -2,7 +2,7 @@ export default function Loading() {
   return (
     <div className="min-h-screen animate-pulse bg-background">
       {/* nav */}
-      <div className="dark bg-texture-lines bg-background px-6 py-6 lg:px-16">
+      <div className="bg-texture-lines bg-background px-6 py-6 lg:px-16">
         <div className="mx-auto flex max-w-[1800px] items-center justify-between">
           <div className="h-5 w-32 rounded bg-foreground/10" />
           <div className="hidden gap-8 md:flex">
@@ -13,7 +13,7 @@ export default function Loading() {
       </div>
 
       {/* hero headline */}
-      <div className="dark bg-texture-lines bg-background px-6 pb-24 pt-12 lg:px-16">
+      <div className="bg-texture-lines bg-background px-6 pb-24 pt-12 lg:px-16">
         <div className="mx-auto max-w-[1800px]">
           <div className="flex flex-col gap-6 sm:flex-row sm:justify-between">
             <div className="flex flex-col gap-4">

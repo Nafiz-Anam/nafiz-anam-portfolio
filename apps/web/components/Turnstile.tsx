@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Script from "next/script";
+import { useTheme } from "next-themes";
 
 declare global {
   interface Window {
@@ -23,6 +24,7 @@ interface Props {
 export function Turnstile({ onVerify, className }: Props) {
   const containerRef = useRef<HTMLDivElement>(null);
   const widgetId = useRef<string | null>(null);
+  const { resolvedTheme } = useTheme();
   const [scriptLoaded, setScriptLoaded] = useState(
     typeof window !== "undefined" && !!window.turnstile
   );
@@ -32,6 +34,7 @@ export function Turnstile({ onVerify, className }: Props) {
 
     widgetId.current = window.turnstile.render(containerRef.current, {
       sitekey: SITE_KEY,
+      theme: resolvedTheme === "light" ? "light" : "dark",
       callback: (token: string) => onVerify(token),
       "expired-callback": () => onVerify(null),
       "error-callback": () => onVerify(null),
@@ -40,9 +43,11 @@ export function Turnstile({ onVerify, className }: Props) {
     return () => {
       if (widgetId.current) window.turnstile?.remove(widgetId.current);
       widgetId.current = null;
+      // The removed widget's token must not be submitted.
+      onVerify(null);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [scriptLoaded]);
+  }, [scriptLoaded, resolvedTheme]);
 
   if (!SITE_KEY) return null;
 

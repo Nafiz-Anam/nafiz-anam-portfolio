@@ -20,7 +20,7 @@ export function CaseStudiesCTA() {
             </p>
             <h2 className="max-w-[760px] text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
               Have a Complex Software{" "}
-              <span className="font-serif italic" style={{ color: "hsl(var(--accent))" }}>
+              <span className="font-serif italic" style={{ color: "hsl(var(--accent-text))" }}>
                 Challenge?
               </span>
             </h2>

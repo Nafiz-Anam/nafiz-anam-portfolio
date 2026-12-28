@@ -26,7 +26,7 @@ export function Testimonials({ testimonials }: { testimonials: Testimonial[] }) 
   }
 
   return (
-    <section className="dark bg-texture-lines bg-background px-6 py-20 text-foreground lg:px-16">
+    <section className="bg-texture-lines bg-background px-6 py-20 text-foreground lg:px-16">
       <div className="mx-auto max-w-[1800px]">
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1fr_2fr] lg:grid-rows-[auto_auto_auto]">
 
@@ -91,7 +91,7 @@ export function Testimonials({ testimonials }: { testimonials: Testimonial[] }) 
           </Reveal>
 
           {/* Carousel */}
-          <Reveal className="relative overflow-hidden rounded-[5px] bg-[#3A2822] lg:col-start-2 lg:row-start-2" delay={0.1}>
+          <Reveal className="relative overflow-hidden rounded-[5px] bg-surface dark:bg-[#3A2822] lg:col-start-2 lg:row-start-2" delay={0.1}>
             <AnimatePresence mode="wait" custom={direction} initial={false}>
               <m.div
                 key={index}

@@ -146,7 +146,7 @@ function ServiceCard({ title, description, icon, href }: (typeof SERVICES)[numbe
 
 export function Services() {
   return (
-    <section id="services" className="dark bg-texture-lines bg-background px-6 py-28 text-foreground lg:px-16">
+    <section id="services" className="bg-texture-lines bg-background px-6 py-28 text-foreground lg:px-16">
       <div className="mx-auto max-w-[1800px]">
 
         {/* Header — cascades label → heading → body */}

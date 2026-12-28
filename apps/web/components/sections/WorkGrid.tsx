@@ -22,7 +22,7 @@ export async function WorkGrid() {
   const p = (i: number) => projects[i] ?? null;
 
   return (
-    <section id="work" className="dark bg-texture-lines bg-background px-6 py-24 text-foreground lg:px-16">
+    <section id="work" className="bg-texture-lines bg-background px-6 py-24 text-foreground lg:px-16">
       <div className="mx-auto max-w-[1800px]">
         <Reveal>
           <h2 className="text-4xl font-bold leading-none sm:text-5xl">

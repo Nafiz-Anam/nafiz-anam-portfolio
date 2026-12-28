@@ -13,6 +13,7 @@
   --muted: 240 10% 60%;        /* cool slate muted */
   --border: 240 15% 20%;       /* cool dark border */
   --accent: 13 79% 57%;        /* coral #E8623C */
+  --accent-text: 13 79% 57%;
   --accent-soft: 13 79% 75%;   /* lighter coral tint */
   --accent-foreground: 0 0% 100%;
   --primary: 27 41% 95%;
@@ -29,6 +30,7 @@
   --muted: 240 10% 60%;
   --border: 240 15% 20%;
   --accent: 13 79% 57%;
+  --accent-text: 13 79% 57%;
   --accent-soft: 13 79% 75%;
   --accent-foreground: 0 0% 100%;
   --primary: 27 41% 95%;
